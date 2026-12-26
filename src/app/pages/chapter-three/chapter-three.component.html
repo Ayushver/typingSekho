@@ -41,7 +41,9 @@
 
   <p class="hint" aria-live="polite">
     <ng-container *ngIf="target; else finishedHint">
-      <span *ngIf="target !== target.toLowerCase() || target === '?'">Shift और </span>
+      <ng-container *ngIf="target !== target.toLowerCase() || target === '?'">
+        Shift ({{requiredShift === 'SHIFT_LEFT' ? 'बाएँ हाथ की छोटी उंगली' : 'दाएँ हाथ की छोटी उंगली'}}) और
+      </ng-container>
       <strong>{{target === ' ' ? 'Space' : target}}</strong>
       दबाएँ। उंगली: <strong>{{lessonService.fingerNames[activeFinger ?? 0]}}</strong>
     </ng-container>

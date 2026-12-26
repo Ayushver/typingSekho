@@ -215,7 +215,9 @@ export class ChapterThreeComponent implements OnDestroy {
     }
 
     const expected = this.characters[this.position];
-    const isCorrect = typedKey === expected;
+    const needsShift = expected !== expected.toLowerCase() || expected === '?';
+    const shiftWasUsed = event.shiftKey || this.shiftDown;
+    const isCorrect = typedKey === expected && (!needsShift || shiftWasUsed);
     this.history.push({ key: typedKey, correct: isCorrect });
     if (isCorrect) {
       this.position++;
