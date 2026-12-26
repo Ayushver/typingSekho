@@ -1,0 +1,1 @@
+export interface Lesson{title:string;text:string;help:string;}export interface KeyboardKey{ch:string;x:number;y:number;w:number;h:number;finger:number;}

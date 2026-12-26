@@ -1,0 +1,1 @@
+export interface Passage{topic:string;text:string;}

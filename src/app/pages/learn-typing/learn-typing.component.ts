@@ -1,0 +1,1 @@
+import {Component} from '@angular/core';import {RouterLink} from '@angular/router';@Component({selector:'ts-learn-typing',standalone:true,imports:[RouterLink],templateUrl:'./learn-typing.component.html',styleUrl:'./learn-typing.component.css'})export class LearnTypingComponent{}

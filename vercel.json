@@ -1,6 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": null,
-  "outputDirectory": "."
-}
+{"framework":"angular","buildCommand":"npm run build","outputDirectory":"dist/typingsekho/browser","installCommand":"npm install","rewrites":[{"source":"/(.*)","destination":"/"}]}
