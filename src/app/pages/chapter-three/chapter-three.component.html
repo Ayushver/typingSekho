@@ -1,11 +1,11 @@
 <section class="lesson-head">
-  <a routerLink="/learn" class="back">← सभी अध्याय</a>
-  <div class="eyebrow">टाइपिंग सीखें · अध्याय 3</div>
-  <h1>अध्याय 3: शब्द और वाक्य अभ्यास</h1>
-  <p>घर वाली और ऊपर वाली पंक्ति से शब्द और वाक्य लिखें। बड़े अक्षर और विराम चिह्न भी सही लगाएँ।</p>
+  <a routerLink="/learn" class="back">← All Chapters</a>
+  <div class="eyebrow">Learn Typing · Chapter 3</div>
+  <h1>Chapter 3: Words and Sentence Practice</h1>
+  <p>Type words and sentences using the home and upper rows. Practice capital letters and punctuation too.</p>
 </section>
 
-<nav class="lesson-nav" aria-label="अध्याय 3 के पाठ">
+<nav class="lesson-nav" aria-label="Chapter 3 lessons">
   <button *ngFor="let item of steps; let i = index"
     [class.on]="i === stepIndex" [class.locked]="i > stepIndex && !canAdvance"
     [disabled]="i > stepIndex && !canAdvance"
@@ -15,40 +15,40 @@
 
 <section class="lesson-panel">
   <div class="lesson-title-row">
-    <div><div class="eyebrow">पाठ {{stepIndex + 1}} / {{steps.length}}</div><h2>{{step.title}}</h2></div>
-    <span class="status" [class.finished]="canAdvance">{{complete ? (canAdvance ? 'पूरा हुआ' : 'फिर कोशिश करें') : startedAt ? 'अभ्यास जारी है' : 'तैयार'}}</span>
+    <div><div class="eyebrow">Lesson {{stepIndex + 1}} / {{steps.length}}</div><h2>{{step.title}}</h2></div>
+    <span class="status" [class.finished]="canAdvance">{{complete ? (canAdvance ? 'Completed' : 'Try Again') : startedAt ? 'Practice in Progress' : 'Ready'}}</span>
   </div>
 
   <p class="teacher-tip">{{step.help}}</p>
 
   <div class="reminder" *ngIf="showHomeRowReminder" role="alert">
-    <strong>रुकें! उंगलियाँ सही जगह रखें।</strong>
-    <span>F और J की छोटी उभरी रेखाएँ छूकर तर्जनी को वापस रखें। फिर धीरे-धीरे शुरू करें।</span>
+    <strong>Pause! Put your fingers back in position.</strong>
+    <span>Feel the small raised bumps on F and J to find the home position with your index fingers. Then continue slowly.</span>
   </div>
 
   <div class="progress-track" *ngIf="text">
     <div class="progress-fill" [style.width.%]="progressPercent"></div>
   </div>
 
-  <div class="exercise" aria-label="टाइपिंग अभ्यास" aria-live="polite">
+  <div class="exercise" aria-label="Typing exercise" aria-live="polite">
     <ng-container *ngIf="text; else freePractice">
       <span *ngFor="let ch of characters; let i = index"
         [class.done]="i < position" [class.now]="i === position"
         [class.bad]="i === position && wrong">{{ch === ' ' ? '␣' : ch}}</span>
     </ng-container>
-    <ng-template #freePractice><span>कोई भी अक्षर दबाएँ और उसकी उंगली देखें।</span></ng-template>
+    <ng-template #freePractice><span>Press any key and watch the finger guide.</span></ng-template>
   </div>
 
   <p class="hint" aria-live="polite">
     <ng-container *ngIf="target; else finishedHint">
       <ng-container *ngIf="target !== target.toLowerCase() || target === '?'">
-        Shift ({{requiredShift === 'SHIFT_LEFT' ? 'बाएँ हाथ की छोटी उंगली' : 'दाएँ हाथ की छोटी उंगली'}}) और
+        Press Shift ({{requiredShift === 'SHIFT_LEFT' ? 'left little finger' : 'right little finger'}}) and
       </ng-container>
       <strong>{{target === ' ' ? 'Space' : target}}</strong>
-      दबाएँ। उंगली: <strong>{{lessonService.fingerNames[activeFinger ?? 0]}}</strong>
+      . Finger: <strong>{{lessonService.fingerNames[activeFinger ?? 0]}}</strong>
     </ng-container>
     <ng-template #finishedHint>
-      {{complete ? 'बहुत अच्छा! अब अगला पाठ खोल सकते हैं।' : 'अभ्यास शुरू करने के लिए कोई कुंजी दबाएँ।'}}
+      {{complete ? 'Great work! You can now open the next lesson.' : 'Press any key to start practicing.'}}
     </ng-template>
   </p>
 
@@ -57,24 +57,24 @@
     [activeKey]="target" [activeKeys]="activeKeys"></ts-keyboard-guide>
 
   <div class="lesson-stats">
-    <div><small>शुद्धता</small><b>{{accuracy}}%</b></div>
-    <div><small>गति</small><b>{{wpm}} WPM</b></div>
-    <div><small>सही अक्षर</small><b>{{correct}}</b></div>
-    <div><small>गलतियाँ</small><b>{{errors}}</b></div>
-    <div><small>समय</small><b>{{elapsedSeconds}} सेकंड</b></div>
-    <div *ngIf="isSpeedRound"><small>सबसे अच्छी गति</small><b>{{bestWpm}} WPM</b></div>
+    <div><small>Accuracy</small><b>{{accuracy}}%</b></div>
+    <div><small>Speed</small><b>{{wpm}} WPM</b></div>
+    <div><small>Correct Keys</small><b>{{correct}}</b></div>
+    <div><small>Errors</small><b>{{errors}}</b></div>
+    <div><small>Time</small><b>{{elapsedSeconds}} sec</b></div>
+    <div *ngIf="isSpeedRound"><small>Best Speed</small><b>{{bestWpm}} WPM</b></div>
   </div>
 
   <div class="speed-actions" *ngIf="isSpeedRound">
-    <button class="secondary" (click)="newSpeedSentence()">दूसरा वाक्य चुनें ↻</button>
-    <span>हर बार नया वाक्य मिलेगा। पूरा होने पर सबसे अच्छी गति सेव होगी।</span>
+    <button class="secondary" (click)="newSpeedSentence()">Choose Another Sentence ↻</button>
+    <span>A new sentence will appear each time. Your best speed is saved when you finish.</span>
   </div>
 
   <div class="lesson-actions">
-    <button class="secondary" (click)="resetStep()">↻ फिर से करें</button>
+    <button class="secondary" (click)="resetStep()">↻ Restart</button>
     <button class="primary" [disabled]="!canAdvance || stepIndex === steps.length - 1" (click)="nextStep()">
-      {{stepIndex === steps.length - 1 ? 'अध्याय पूरा' : 'अगला पाठ →'}}
+      {{stepIndex === steps.length - 1 ? 'Chapter Completed' : 'Next Lesson →'}}
     </button>
   </div>
-  <p class="keyboard-tip">हर कुंजी के बाद उंगली को शुरुआती जगह पर लौटाएँ। पीछे जाने के लिए Backspace दबाएँ। अगला पाठ 90% शुद्धता पर खुलेगा।</p>
+  <p class="keyboard-tip">Return each finger to its home position after pressing a key. Press Backspace to undo. The next lesson unlocks at 90% accuracy.</p>
 </section>

@@ -13,6 +13,6 @@ export const routes:Routes=[
  {path:'learn',component:LearnTypingComponent,title:'Learn Typing | TypingSekho'},
  {path:'learn/chapter-1',component:ChapterOneComponent,title:'Chapter 1: Home Row | TypingSekho'},
  {path:'learn/chapter-2',component:ChapterTwoComponent,title:'Chapter 2: Upper Row | TypingSekho'},
- {path:'learn/chapter-3',component:ChapterThreeComponent,title:'अध्याय 3: शब्द और वाक्य अभ्यास | TypingSekho'},
+ {path:'learn/chapter-3',component:ChapterThreeComponent,title:'Chapter 3: Words and Sentences | TypingSekho'},
  {path:'**',redirectTo:'practice'}
 ];

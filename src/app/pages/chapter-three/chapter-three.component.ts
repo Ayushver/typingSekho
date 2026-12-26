@@ -27,43 +27,43 @@ export class ChapterThreeComponent implements OnDestroy {
 
   readonly steps: ChapterStep[] = [
     {
-      title: 'वार्म-अप: दोनों पंक्तियाँ',
-      help: 'पहले घर वाली पंक्ति और ऊपर वाली पंक्ति का अभ्यास करें। हर अक्षर दबाने के बाद उंगली को उसकी शुरुआती जगह पर वापस लाएँ।',
+      title: 'Warm-up: Both Rows',
+      help: 'Practice the home row and the upper row first. After pressing each key, return your finger to its home position.',
       text: 'asdf jkl; qwert yuiop asdf jkl; qwert yuiop'
     },
     {
-      title: 'बड़े अक्षर और Shift',
-      help: 'बड़ा अक्षर लिखने के लिए दूसरी तरफ की छोटी उंगली से Shift दबाकर रखें और अक्षर दबाएँ। दोनों उंगलियों को स्क्रीन पर देखें।',
+      title: 'Capital Letters and Shift',
+      help: 'To type a capital letter, hold Shift with the little finger of the opposite hand while pressing the letter. Watch both highlighted fingers.',
       text: 'A S D F J K L Q W E R T Y U I O P'
     },
     {
-      title: 'पूर्ण विराम और प्रश्न चिह्न',
-      help: 'पूर्ण विराम (.) दाएँ हाथ की अनामिका से दबाएँ। प्रश्न चिह्न (?) लिखने के लिए बाएँ Shift और दाएँ छोटी उंगली से / दबाएँ।',
+      title: 'Full Stop and Question Mark',
+      help: 'Press the full stop (.) with your right ring finger. To type a question mark (?), hold the left Shift key and press / with your right little finger.',
       text: '. . . ? ? . . ?'
     },
     {
-      title: 'छोटे वाक्य',
-      help: 'अब पूरे वाक्य लिखें। बड़े अक्षर और विराम चिह्न बिल्कुल सही होने चाहिए।',
+      title: 'Short Sentences',
+      help: 'Now type complete sentences. Match capital letters and punctuation exactly.',
       text: 'You are right. Where are you? He is poor.'
     },
     {
-      title: 'कुछ और वाक्य',
-      help: 'धीरे और सही टाइप करें। हर वाक्य में बड़े अक्षर और पूर्ण विराम का ध्यान रखें।',
+      title: 'More Sentences',
+      help: 'Type slowly and accurately. Pay attention to the capital letter and full stop in every sentence.',
       text: 'Old is gold. All is well. All is good. She is a girl.'
     },
     {
-      title: 'नीचे वाली पंक्ति के कुछ अक्षर',
-      help: 'अब N और B का अभ्यास करें। N दाएँ हाथ की तर्जनी से और B बाएँ हाथ की तर्जनी से दबाएँ। उंगली को हर बार घर वाली जगह पर लौटाएँ।',
+      title: 'A Few Bottom-Row Keys',
+      help: 'Now practice N and B. Press N with your right index finger and B with your left index finger. Return each finger to its home position.',
       text: 'going bad going bad'
     },
     {
-      title: 'उंगलियों को सही जगह पर रखें',
-      help: 'स्क्रीन देखते समय उंगलियाँ अपनी जगह से हट सकती हैं। जैसे F की जगह G दब जाना। F और J के उभरे निशान छूकर उंगलियों को फिर से सही जगह रखें। लगातार 3 गलतियाँ होने पर याद दिलाया जाएगा।',
+      title: 'Keep Your Fingers in Position',
+      help: 'Your fingers may drift when you look at the screen. For example, you may press G instead of F. Feel the raised bumps on F and J to find the correct position again. A reminder will appear after 3 consecutive mistakes.',
       text: 'f j f j f j f j'
     },
     {
-      title: 'गति अभ्यास',
-      help: 'अब एक वाक्य चुनकर तेज़ी और शुद्धता का अभ्यास करें। अपनी सबसे अच्छी गति (WPM) बेहतर करने की कोशिश करें।',
+      title: 'Speed Round',
+      help: 'Choose a sentence and practice both speed and accuracy. Try to improve your personal best WPM.',
       text: ''
     }
   ];
