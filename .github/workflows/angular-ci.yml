@@ -1,7 +1,7 @@
 name: Angular build validation
 on:
   push:
-    branches: [angular-rebuild]
+    branches: [main, angular-rebuild]
   workflow_dispatch:
 permissions:
   contents: read
