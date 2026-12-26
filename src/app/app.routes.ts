@@ -3,6 +3,7 @@ import {TypingPracticeComponent} from './pages/typing-practice/typing-practice.c
 import {LearnTypingComponent} from './pages/learn-typing/learn-typing.component';
 import {ChapterOneComponent} from './pages/chapter-one/chapter-one.component';
 import {ChapterTwoComponent} from './pages/chapter-two/chapter-two.component';
+import {ChapterThreeComponent} from './pages/chapter-three/chapter-three.component';
 import {HindiPracticeComponent} from './pages/hindi-practice/hindi-practice.component';
 
 export const routes:Routes=[
@@ -12,5 +13,6 @@ export const routes:Routes=[
  {path:'learn',component:LearnTypingComponent,title:'Learn Typing | TypingSekho'},
  {path:'learn/chapter-1',component:ChapterOneComponent,title:'Chapter 1: Home Row | TypingSekho'},
  {path:'learn/chapter-2',component:ChapterTwoComponent,title:'Chapter 2: Upper Row | TypingSekho'},
+ {path:'learn/chapter-3',component:ChapterThreeComponent,title:'अध्याय 3: शब्द और वाक्य अभ्यास | TypingSekho'},
  {path:'**',redirectTo:'practice'}
 ];
