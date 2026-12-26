@@ -1,0 +1,66 @@
+<section class="page-head">
+  <a class="back" routerLink="/practice">← Back to practice</a>
+  <div class="eyebrow">Typing Master / Learning Tactics</div>
+  <h1>Typing Master</h1>
+  <p class="intro">A structured learning path for building accurate English touch-typing skills.</p>
+</section>
+
+<section class="chapter-banner">
+  <div>
+    <div class="eyebrow">Learning Tactics · Chapter 1</div>
+    <h2>{{ chapter.title }}</h2>
+    <p>{{ chapter.subtitle }}</p>
+  </div>
+  <span class="chapter-number">01</span>
+</section>
+
+<section class="content-card">
+  <div class="section-heading"><span class="step">A</span><div><h2>Lessons</h2><p>Learn the position and movement of each finger before taking the tests.</p></div></div>
+  <div class="lesson-grid">
+    @for (lesson of chapter.lessons; track lesson.title; let i = $index) {
+      <article class="lesson-item">
+        <span class="item-number">0{{ i + 1 }}</span>
+        <div><h3>{{ lesson.title }}</h3><p>{{ lesson.detail }}</p></div>
+      </article>
+    }
+  </div>
+  <h3 class="subheading">Finger guide</h3>
+  <div class="finger-grid">
+    @for (item of chapter.fingerMap; track item.key) {
+      <div class="finger-item"><kbd>{{ item.key }}</kbd><span>{{ item.finger }}</span></div>
+    }
+  </div>
+</section>
+
+<section class="content-card">
+  <div class="section-heading"><span class="step">B</span><div><h2>Tests</h2><p>Each test is designed to build confidence with the home-row keys.</p></div></div>
+  <div class="test-list">
+    @for (test of chapter.tests; track test.title; let i = $index) {
+      <article class="test-item">
+        <div class="test-top"><h3>{{ test.title }}</h3><span>Test {{ i + 1 }}</span></div>
+        <p class="test-detail">{{ test.detail }}</p>
+        <p class="pass-rule">{{ test.target }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="content-card">
+  <div class="section-heading"><span class="step">C</span><div><h2>Pass Rules</h2><p>Accuracy comes first. Build speed only after learning to type correctly.</p></div></div>
+  <ul class="rule-list">
+    @for (rule of chapter.rules; track rule) { <li>{{ rule }}</li> }
+  </ul>
+</section>
+
+<section class="content-card">
+  <div class="section-heading"><span class="step">D</span><div><h2>Screen and Feedback</h2><p>The learning interface should give clear visual feedback at every step.</p></div></div>
+  <ul class="rule-list">
+    @for (item of chapter.experience; track item) { <li>{{ item }}</li> }
+  </ul>
+</section>
+
+<section class="content-card technical-note">
+  <div class="eyebrow">Build Notes</div>
+  <h2>Chapter 1 learning specification</h2>
+  <p>This section records the Chapter 1 teaching plan and test content. Progress storage, best scores, and other save-related behaviour are intentionally not changed in this first setup.</p>
+</section>
