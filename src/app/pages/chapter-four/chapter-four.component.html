@@ -1,0 +1,51 @@
+<section class="lesson-head">
+  <a routerLink="/learn" class="back">← All Chapters</a>
+  <div class="eyebrow">Learn Typing · Chapter 4</div>
+  <h1>Chapter 4: Lower Row</h1>
+  <p>Learn the lower-row keys, practise everyday words, and build accurate typing habits with both hands.</p>
+</section>
+
+<nav class="lesson-nav" aria-label="Chapter 4 lessons">
+  <button *ngFor="let item of steps; let i = index"
+    [class.on]="i === stepIndex" [class.locked]="i > stepIndex && !canAdvance"
+    [disabled]="i > stepIndex && !canAdvance"
+    [attr.aria-current]="i === stepIndex ? 'step' : null"
+    (click)="openStep(i)">{{i + 1}}. {{item.title}}</button>
+</nav>
+
+<section class="lesson-panel">
+  <div class="lesson-title-row">
+    <div><div class="eyebrow">Lesson {{stepIndex + 1}} of {{steps.length}}</div><h2>{{step.title}}</h2></div>
+    <span class="status" [class.finished]="canAdvance">{{complete ? (canAdvance ? 'Completed' : 'Try Again') : startedAt ? 'Practice in Progress' : 'Ready to Begin'}}</span>
+  </div>
+  <p class="teacher-tip">{{step.help}}</p>
+  <div class="progress-track" *ngIf="text"><div class="progress-fill" [style.width.%]="progressPercent"></div></div>
+  <div class="exercise" aria-label="Typing exercise" aria-live="polite">
+    <ng-container *ngIf="text; else freePractice">
+      <span *ngFor="let ch of characters; let i = index" [class.done]="i < position" [class.now]="i === position" [class.bad]="i === position && wrong">{{ch === ' ' ? '␣' : ch}}</span>
+    </ng-container>
+    <ng-template #freePractice><span>{{lastKey ? 'Last key: ' + (lastKey === ' ' ? 'Space' : lastKey) + '. Press another key to continue.' : 'Press any key to begin. Follow the highlighted finger.'}}</span></ng-template>
+  </div>
+  <p class="hint" aria-live="polite">
+    <ng-container *ngIf="target; else finishedHint">
+      <ng-container *ngIf="target !== target.toLowerCase()">Hold {{requiredShift === 'SHIFT_LEFT' ? 'left' : 'right'}} Shift with your little finger, then press </ng-container>
+      <strong>{{target === ' ' ? 'Space bar' : target}}</strong>.
+      Finger: <strong>{{lessonService.fingerNames[activeFinger ?? 0]}}</strong>
+    </ng-container>
+    <ng-template #finishedHint>{{complete ? (canAdvance ? 'Excellent work! You can continue to the next lesson.' : 'Reach at least 90% accuracy to unlock the next lesson.') : 'Press any key to start your practice.'}}</ng-template>
+  </p>
+  <ts-keyboard-guide [keys]="lessonService.keys" [activeFinger]="activeFinger" [activeFingers]="activeFingers"
+    [activeKey]="target" [activeKeys]="activeKeys" [reachingKey]="reachingKey"></ts-keyboard-guide>
+  <div class="lesson-stats">
+    <div><small>Accuracy</small><b>{{accuracy}}%</b></div>
+    <div><small>Typing Speed</small><b>{{wpm}} WPM</b></div>
+    <div><small>Correct Keystrokes</small><b>{{correct}}</b></div>
+    <div><small>Incorrect Keystrokes</small><b>{{errors}}</b></div>
+    <div><small>Time Elapsed</small><b>{{elapsedSeconds}} sec</b></div>
+  </div>
+  <div class="lesson-actions">
+    <button class="secondary" (click)="resetStep()">↻ Restart Lesson</button>
+    <button class="primary" [disabled]="!canAdvance || stepIndex === steps.length - 1" (click)="nextStep()">{{stepIndex === steps.length - 1 ? 'Chapter Completed' : 'Next Lesson →'}}</button>
+  </div>
+  <p class="keyboard-tip">Return every finger to its home-row position after each key. Press Backspace to undo your last keystroke. The next lesson unlocks when you reach at least 90% accuracy.</p>
+</section>
