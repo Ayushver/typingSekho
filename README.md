@@ -16,6 +16,6 @@ A lightweight, responsive, browser-only typing practice app.
 Open `index.html` in a modern browser. No build step, backend, database, login or environment variables are required.
 
 ## Deploy on Vercel
-Import this repository into Vercel. Keep the project as a static site with the repository root as the root directory. Vercel can serve `index.html` directly.
+Import this repository into Vercel. The included `vercel.json` sets this project up as a static site and serves `index.html` from the repository root. No Angular build, package installation, environment variables, or backend are needed.
 
 All practice logic runs in the browser. Progress is not sent to a server.
