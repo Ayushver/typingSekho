@@ -16,5 +16,6 @@ export const routes:Routes=[
  {path:'learn/chapter-2',component:ChapterTwoComponent,title:'Chapter 2: Upper Row | TypingSekho'},
  {path:'chapter-3',component:ChapterThreeComponent,title:'Chapter 3: Words and Sentences | TypingSekho'},
  {path:'chapter-4',component:ChapterFourComponent,title:'Chapter 4: Lower Row | TypingSekho'},
+ {path:'learn/chapter-4',component:ChapterFourComponent,title:'Chapter 4: Lower Row | TypingSekho'},
  {path:'**',redirectTo:'practice'}
 ];
