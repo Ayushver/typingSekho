@@ -47,7 +47,7 @@ const passages=[
 {topic:'Technology',text:'Cybersecurity begins with careful habits. Strong unique passwords, software updates, two factor authentication, and caution around unexpected links can reduce common risks. Security is not a single product; it is a practice repeated over time.'},
 {topic:'Communication',text:'Clear communication starts with understanding the person who will receive the message. Short sentences, specific examples, and a respectful tone make complex ideas easier to follow. Listening carefully is just as important as choosing the right words.'}
 ];
-const durations=[20,30,60,90,120,300,600,900];
+const durations=[10,20,30,60,90,120,300,600,900];
 let duration=30,passage='',topic='',typed=[],started=false,finished=false,startAt=0,timer=null,remaining=duration,errors=0,correct=0,totalTyped=0,totalCorrect=0,totalErrors=0,lastIndex=-1,wrongKeyCounts={};
 const $=id=>document.getElementById(id);
 durations.forEach(sec=>{const b=document.createElement('button');b.className='duration'+(sec===duration?' active':'');b.textContent=sec<180?sec+'s':(sec/60)+'m';b.dataset.seconds=sec;b.addEventListener('click',()=>{duration=sec;document.querySelectorAll('.duration').forEach(x=>x.classList.toggle('active',Number(x.dataset.seconds)===duration));resetTest()});$('durations').appendChild(b)});
