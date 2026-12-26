@@ -1,1 +1,16 @@
-import {Routes} from '@angular/router';import {TypingPracticeComponent} from './pages/typing-practice/typing-practice.component';import {LearnTypingComponent} from './pages/learn-typing/learn-typing.component';import {ChapterOneComponent} from './pages/chapter-one/chapter-one.component';import {ChapterTwoComponent} from './pages/chapter-two/chapter-two.component';export const routes:Routes=[{path:'',pathMatch:'full',redirectTo:'practice'},{path:'practice',component:TypingPracticeComponent,title:'Typing Practice | TypingSekho'},{path:'learn',component:LearnTypingComponent,title:'Learn Typing | TypingSekho'},{path:'learn/chapter-1',component:ChapterOneComponent,title:'Chapter 1: Home Row | TypingSekho'},{path:'learn/chapter-2',component:ChapterTwoComponent,title:'अध्याय 2: ऊपर वाली पंक्ति | TypingSekho'},{path:'**',redirectTo:'practice'}];
+import {Routes} from '@angular/router';
+import {TypingPracticeComponent} from './pages/typing-practice/typing-practice.component';
+import {LearnTypingComponent} from './pages/learn-typing/learn-typing.component';
+import {ChapterOneComponent} from './pages/chapter-one/chapter-one.component';
+import {ChapterTwoComponent} from './pages/chapter-two/chapter-two.component';
+import {HindiPracticeComponent} from './pages/hindi-practice/hindi-practice.component';
+
+export const routes:Routes=[
+ {path:'',pathMatch:'full',redirectTo:'practice'},
+ {path:'practice',component:TypingPracticeComponent,title:'English Typing Practice | TypingSekho'},
+ {path:'hindi-practice',component:HindiPracticeComponent,title:'Hindi Typing Practice | TypingSekho'},
+ {path:'learn',component:LearnTypingComponent,title:'Learn Typing | TypingSekho'},
+ {path:'learn/chapter-1',component:ChapterOneComponent,title:'Chapter 1: Home Row | TypingSekho'},
+ {path:'learn/chapter-2',component:ChapterTwoComponent,title:'Chapter 2: Upper Row | TypingSekho'},
+ {path:'**',redirectTo:'practice'}
+];
