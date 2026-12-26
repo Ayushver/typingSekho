@@ -1,8 +1,8 @@
 <section class="lesson-head">
   <a routerLink="/learn" class="back">← All Chapters</a>
   <div class="eyebrow">Learn Typing · Chapter 3</div>
-  <h1>Chapter 3: Words and Sentence Practice</h1>
-  <p>Type words and sentences using the home and upper rows. Practice capital letters and punctuation too.</p>
+  <h1>Chapter 3: Words and Sentences</h1>
+  <p>Build your typing skills with words and complete sentences. Practise capital letters, punctuation, correct finger placement and typing speed.</p>
 </section>
 
 <nav class="lesson-nav" aria-label="Chapter 3 lessons">
@@ -15,15 +15,15 @@
 
 <section class="lesson-panel">
   <div class="lesson-title-row">
-    <div><div class="eyebrow">Lesson {{stepIndex + 1}} / {{steps.length}}</div><h2>{{step.title}}</h2></div>
-    <span class="status" [class.finished]="canAdvance">{{complete ? (canAdvance ? 'Completed' : 'Try Again') : startedAt ? 'Practice in Progress' : 'Ready'}}</span>
+    <div><div class="eyebrow">Lesson {{stepIndex + 1}} of {{steps.length}}</div><h2>{{step.title}}</h2></div>
+    <span class="status" [class.finished]="canAdvance">{{complete ? (canAdvance ? 'Completed' : 'Try Again') : startedAt ? 'Practice in Progress' : 'Ready to Begin'}}</span>
   </div>
 
   <p class="teacher-tip">{{step.help}}</p>
 
   <div class="reminder" *ngIf="showHomeRowReminder" role="alert">
-    <strong>Pause! Put your fingers back in position.</strong>
-    <span>Feel the small raised bumps on F and J to find the home position with your index fingers. Then continue slowly.</span>
+    <strong>Pause and return your fingers to the home position.</strong>
+    <span>Feel the raised bumps on F and J with your index fingers. Find the correct position, then continue slowly.</span>
   </div>
 
   <div class="progress-track" *ngIf="text">
@@ -36,19 +36,19 @@
         [class.done]="i < position" [class.now]="i === position"
         [class.bad]="i === position && wrong">{{ch === ' ' ? '␣' : ch}}</span>
     </ng-container>
-    <ng-template #freePractice><span>Press any key and watch the finger guide.</span></ng-template>
+    <ng-template #freePractice><span>Press any key to begin. Follow the highlighted finger on the keyboard guide.</span></ng-template>
   </div>
 
   <p class="hint" aria-live="polite">
     <ng-container *ngIf="target; else finishedHint">
       <ng-container *ngIf="target !== target.toLowerCase() || target === '?'">
-        Press Shift ({{requiredShift === 'SHIFT_LEFT' ? 'left little finger' : 'right little finger'}}) and
+        Hold Shift with your {{requiredShift === 'SHIFT_LEFT' ? 'left little finger' : 'right little finger'}, then press
       </ng-container>
-      <strong>{{target === ' ' ? 'Space' : target}}</strong>
-      . Finger: <strong>{{lessonService.fingerNames[activeFinger ?? 0]}}</strong>
+      <strong>{{target === ' ' ? 'Space bar' : target}}</strong>.
+      Finger: <strong>{{lessonService.fingerNames[activeFinger ?? 0]}}</strong>
     </ng-container>
     <ng-template #finishedHint>
-      {{complete ? 'Great work! You can now open the next lesson.' : 'Press any key to start practicing.'}}
+      {{complete ? 'Excellent work! You are ready to continue to the next lesson.' : 'Press any key to start your practice.'}}
     </ng-template>
   </p>
 
@@ -58,23 +58,23 @@
 
   <div class="lesson-stats">
     <div><small>Accuracy</small><b>{{accuracy}}%</b></div>
-    <div><small>Speed</small><b>{{wpm}} WPM</b></div>
-    <div><small>Correct Keys</small><b>{{correct}}</b></div>
-    <div><small>Errors</small><b>{{errors}}</b></div>
-    <div><small>Time</small><b>{{elapsedSeconds}} sec</b></div>
-    <div *ngIf="isSpeedRound"><small>Best Speed</small><b>{{bestWpm}} WPM</b></div>
+    <div><small>Typing Speed</small><b>{{wpm}} WPM</b></div>
+    <div><small>Correct Keystrokes</small><b>{{correct}}</b></div>
+    <div><small>Incorrect Keystrokes</small><b>{{errors}}</b></div>
+    <div><small>Time Elapsed</small><b>{{elapsedSeconds}} sec</b></div>
+    <div *ngIf="isSpeedRound"><small>Personal Best</small><b>{{bestWpm}} WPM</b></div>
   </div>
 
   <div class="speed-actions" *ngIf="isSpeedRound">
-    <button class="secondary" (click)="newSpeedSentence()">Choose Another Sentence ↻</button>
-    <span>A new sentence will appear each time. Your best speed is saved when you finish.</span>
+    <button class="secondary" (click)="newSpeedSentence()">Try Another Sentence ↻</button>
+    <span>Complete the sentence to save your best typing speed.</span>
   </div>
 
   <div class="lesson-actions">
-    <button class="secondary" (click)="resetStep()">↻ Restart</button>
+    <button class="secondary" (click)="resetStep()">↻ Restart Lesson</button>
     <button class="primary" [disabled]="!canAdvance || stepIndex === steps.length - 1" (click)="nextStep()">
       {{stepIndex === steps.length - 1 ? 'Chapter Completed' : 'Next Lesson →'}}
     </button>
   </div>
-  <p class="keyboard-tip">Return each finger to its home position after pressing a key. Press Backspace to undo. The next lesson unlocks at 90% accuracy.</p>
+  <p class="keyboard-tip">Return each finger to its home position after every keystroke. Press Backspace to undo your last keystroke. The next lesson unlocks when you reach at least 90% accuracy.</p>
 </section>

@@ -27,43 +27,43 @@ export class ChapterThreeComponent implements OnDestroy {
 
   readonly steps: ChapterStep[] = [
     {
-      title: 'Warm-up: Both Rows',
-      help: 'Practice the home row and the upper row first. After pressing each key, return your finger to its home position.',
+      title: 'Warm-up: Home and Upper Rows',
+      help: 'Begin by reviewing the home row and the upper row. Press each key with the correct finger, then return that finger to its home position.',
       text: 'asdf jkl; qwert yuiop asdf jkl; qwert yuiop'
     },
     {
       title: 'Capital Letters and Shift',
-      help: 'To type a capital letter, hold Shift with the little finger of the opposite hand while pressing the letter. Watch both highlighted fingers.',
+      help: 'To type a capital letter, hold the Shift key with the little finger of the opposite hand while pressing the letter. Watch both highlighted fingers on the keyboard guide.',
       text: 'A S D F J K L Q W E R T Y U I O P'
     },
     {
-      title: 'Full Stop and Question Mark',
-      help: 'Press the full stop (.) with your right ring finger. To type a question mark (?), hold the left Shift key and press / with your right little finger.',
+      title: 'Full Stops and Question Marks',
+      help: 'Type a full stop (.) with your right ring finger. To type a question mark (?), hold the left Shift key and press the slash (/) key with your right little finger.',
       text: '. . . ? ? . . ?'
     },
     {
-      title: 'Short Sentences',
-      help: 'Now type complete sentences. Match capital letters and punctuation exactly.',
+      title: 'Typing Short Sentences',
+      help: 'Type each complete sentence carefully. Match every capital letter, space and punctuation mark exactly as shown.',
       text: 'You are right. Where are you? He is poor.'
     },
     {
-      title: 'More Sentences',
-      help: 'Type slowly and accurately. Pay attention to the capital letter and full stop in every sentence.',
+      title: 'Practising More Sentences',
+      help: 'Keep a steady rhythm and focus on accuracy. Remember to use a capital letter at the beginning of each sentence and a full stop at the end.',
       text: 'Old is gold. All is well. All is good. She is a girl.'
     },
     {
-      title: 'A Few Bottom-Row Keys',
-      help: 'Now practice N and B. Press N with your right index finger and B with your left index finger. Return each finger to its home position.',
+      title: 'Learning a Few Bottom-Row Keys',
+      help: 'Practise the N and B keys. Press N with your right index finger and B with your left index finger. Return each finger to its home position after every reach.',
       text: 'going bad going bad'
     },
     {
-      title: 'Keep Your Fingers in Position',
-      help: 'Your fingers may drift when you look at the screen. For example, you may press G instead of F. Feel the raised bumps on F and J to find the correct position again. A reminder will appear after 3 consecutive mistakes.',
+      title: 'Keeping Your Fingers in Position',
+      help: 'Your fingers may drift when you look at the screen. If you press the wrong key, feel the raised bumps on F and J to find the home position again. A reminder appears after three consecutive mistakes.',
       text: 'f j f j f j f j'
     },
     {
-      title: 'Speed Round',
-      help: 'Choose a sentence and practice both speed and accuracy. Try to improve your personal best WPM.',
+      title: 'Speed and Accuracy Challenge',
+      help: 'Type the sentence shown on the screen. Aim for a steady rhythm, maintain at least 90% accuracy and try to beat your personal best words per minute (WPM).',
       text: ''
     }
   ];
@@ -288,7 +288,7 @@ export class ChapterThreeComponent implements OnDestroy {
       this.bestWpm = this.wpm;
       try {
         if (typeof localStorage !== 'undefined') localStorage.setItem('typingSekho.chapter3.bestWpm', String(this.bestWpm));
-      } catch { /* Storage may be disabled by the browser. */ }
+      } catch { /* Browser storage may be unavailable. */ }
     }
   }
 
