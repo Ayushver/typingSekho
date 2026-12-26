@@ -41,6 +41,7 @@
 .lesson-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:16px}
 .lesson-stats b{color:var(--gold)}
 @media(max-width:760px){.app-layout{grid-template-columns:1fr;gap:12px}.side-nav{position:static;display:flex;align-items:center;gap:5px;overflow-x:auto;padding:7px}.side-title{display:none}.side-link{white-space:nowrap;width:auto;padding:8px 10px}.side-link.sub{padding-left:10px}.lesson-board{padding:5px}.lesson-line{font-size:19px}}
+.lesson-nav button:disabled,.lesson-actions button:disabled{opacity:.38;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ const keyboardRows=[{keys:'1234567890-=',offset:0},{keys:'qwertyuiop[]',offset:1
 const keyboardKeyData=[];
 keyboardRows.forEach((r,ri)=>[...r.keys].forEach((ch,i)=>keyboardKeyData.push({ch,x:14+r.offset+i*48,y:ri*52,w:44,h:43,finger:fingerForKey[ch]??7})));
 keyboardKeyData.push({ch:' ',x:174,y:214,w:290,h:43,finger:8});
-let lessonIndex=0,lessonPos=0,lessonErrors=0,lessonCorrect=0,lessonWrong=false,lessonStart=0,lessonNow=0,lessonFreeKey='';
+let lessonIndex=0,lessonPos=0,lessonErrors=0,lessonCorrect=0,lessonWrong=false,lessonStart=0,lessonNow=0,lessonFreeKey='',lessonUnlocked=0;
 const lessonCurrent=()=>lessonSteps[lessonIndex];
 function currentLessonTarget(){
  const ch=lessonCurrent().text?[...lessonCurrent().text][lessonPos]:lessonFreeKey;
@@ -192,7 +193,7 @@ function drawLessonBoard(target){
  const fp=[ [62,372,38,304],[91,365,83,287],[119,365,127,279],[145,379,170,285],[515,379,490,285],[541,365,559,279],[569,365,600,287],[598,372,646,304],[158,423,220,403],[502,423,440,403] ];
  fp.forEach((p,i)=>{
   const finger=i===8||i===9?8:i;
-  const active=target&&target.finger===finger;
+  const active=target&&(target.finger===finger||target.shiftFinger===finger);
   const d='M'+p[0]+' '+p[1]+' Q'+((p[0]+p[2])/2-7)+' '+((p[1]+p[3])/2)+' '+p[2]+' '+p[3];
   svg+='<path d="'+d+'" fill="none" stroke="#8b5947" stroke-width="25" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+(active?'#ffd0a8':'#e9b99b')+'" stroke-width="19" stroke-linecap="round"/>';
   if(active)svg+='<circle class="finger-light" cx="'+p[2]+'" cy="'+p[3]+'" r="12"/>';
@@ -206,7 +207,8 @@ function drawLessonBoard(target){
 }
 function renderLessonProgress(){
  const step=lessonCurrent(),chars=[...step.text];$('lessonHelp').textContent=step.help;$('lessonNav').innerHTML='';
- lessonSteps.forEach((st,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+st.title;b.className=i===lessonIndex?'on':'';b.addEventListener('click',()=>openLesson(i));$('lessonNav').appendChild(b)});
+ const isChapter4=lessonSteps===chapterFourSteps;
+ lessonSteps.forEach((st,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+st.title;b.className=i===lessonIndex?'on':'';b.disabled=isChapter4&&i>lessonUnlocked;b.addEventListener('click',()=>openLesson(i));$('lessonNav').appendChild(b)});
  $('lessonLine').innerHTML='';
  if(step.text)chars.forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch===' '?'␣':ch;if(i<lessonPos)sp.className='done';if(i===lessonPos)sp.className=lessonWrong?'now bad':'now';$('lessonLine').appendChild(sp)});
  else{const sp=document.createElement('span');sp.textContent=lessonFreeKey?'Last key: '+lessonFreeKey.toUpperCase():'Start typing to see the finger guide';$('lessonLine').appendChild(sp)}
@@ -216,11 +218,15 @@ function renderLessonProgress(){
   const shiftText=target.shiftFinger!==null&&target.shiftFinger!==undefined?' Hold Shift with your '+fingerNames[target.shiftFinger]+', then ':' ';
   $('lessonHint').textContent='Press '+keyName.toUpperCase()+' with your '+fingerNames[target.finger]+'.'+shiftText+'Return the finger to the home row after the key.';
  }else $('lessonHint').textContent=(step.text&&lessonPos>=chars.length)?'Lesson complete! Continue to the next lesson.':'Press a key to begin.';
- const attempted=lessonCorrect+lessonErrors;$('lessonAccuracy').textContent=(attempted?Math.round(lessonCorrect/attempted*100):100)+'%';
+ const attempted=lessonCorrect+lessonErrors;const accuracy=attempted?Math.round(lessonCorrect/attempted*100):100;$('lessonAccuracy').textContent=accuracy+'%';
+ if(isChapter4&&step.text&&lessonPos>=chars.length&&accuracy>=90&&lessonIndex<lessonSteps.length-1)lessonUnlocked=Math.max(lessonUnlocked,lessonIndex+1);
  const mins=lessonStart?Math.max((lessonNow-lessonStart)/60000,1/60000):0;$('lessonWpm').textContent=(mins?Math.round((lessonCorrect/5)/mins):0)+' WPM';$('lessonErrors').textContent=lessonErrors;
- $('lessonNext').textContent=lessonIndex===lessonSteps.length-1?'Restart Chapter ↻':'Next lesson →';drawLessonBoard(target);
+ const canAdvance=!isChapter4||(lessonIndex===lessonSteps.length-1)||(step.text&&lessonPos>=chars.length&&accuracy>=90);
+ $('lessonNext').disabled=!canAdvance;
+ $('lessonNext').textContent=lessonIndex===lessonSteps.length-1?'Restart Chapter ↻':(canAdvance?'Next lesson →':'Reach 90% accuracy to continue');
+ drawLessonBoard(target);
 }
-function openLesson(i){lessonIndex=Math.max(0,Math.min(i,lessonSteps.length-1));lessonPos=0;lessonErrors=0;lessonCorrect=0;lessonWrong=false;lessonStart=0;lessonNow=0;lessonFreeKey='';renderLessonProgress()}
+function openLesson(i){lessonIndex=Math.max(0,Math.min(i,lessonSteps.length-1));if(lessonSteps===chapterFourSteps)lessonIndex=Math.min(lessonIndex,lessonUnlocked);lessonPos=0;lessonErrors=0;lessonCorrect=0;lessonWrong=false;lessonStart=0;lessonNow=0;lessonFreeKey='';renderLessonProgress()}
 function onLessonKey(e){
  if($('learnPage').classList.contains('page-hidden')||$('chapterOne').classList.contains('page-hidden'))return;
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.key.length!==1)return;
@@ -232,8 +238,8 @@ function onLessonKey(e){
 function showLearn(){$('main').classList.add('page-hidden');$('learnPage').classList.remove('page-hidden');$('practiceNav').classList.remove('active');$('learnNav').classList.add('active');$('chapterList').classList.remove('page-hidden');$('chapterOne').classList.add('page-hidden')}
 function showPractice(){$('learnPage').classList.add('page-hidden');$('main').classList.remove('page-hidden');$('learnNav').classList.remove('active');$('practiceNav').classList.add('active')}
 $('practiceNav').addEventListener('click',showPractice);$('learnNav').addEventListener('click',showLearn);
-$('openChapter1').addEventListener('click',()=>{lessonSteps=chapterOneSteps;$('lessonBreadcrumb').textContent='English Typing / Chapter 1';$('lessonChapterTitle').textContent='Chapter 1: Home Row';$('lessonChapterDescription').textContent='Build accuracy before speed. Keep your fingers relaxed and return them to the home row after each reach.';$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
-$('openChapter4').addEventListener('click',()=>{lessonSteps=chapterFourSteps;$('lessonBreadcrumb').textContent='English Typing / Chapter 4';$('lessonChapterTitle').textContent='Chapter 4: Lower Row';$('lessonChapterDescription').textContent='Learn the lower-row keys with the correct fingers. Return each finger to the home row after every reach.';$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
+$('openChapter1').addEventListener('click',()=>{lessonSteps=chapterOneSteps;lessonUnlocked=0;$('lessonBreadcrumb').textContent='English Typing / Chapter 1';$('lessonChapterTitle').textContent='Chapter 1: Home Row';$('lessonChapterDescription').textContent='Build accuracy before speed. Keep your fingers relaxed and return them to the home row after each reach.';$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
+$('openChapter4').addEventListener('click',()=>{lessonSteps=chapterFourSteps;lessonUnlocked=0;$('lessonBreadcrumb').textContent='English Typing / Chapter 4';$('lessonChapterTitle').textContent='Chapter 4: Lower Row';$('lessonChapterDescription').textContent='Learn the lower-row keys with the correct fingers. Return each finger to the home row after every reach.';$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
 $('lessonBack').addEventListener('click',()=>{$('chapterOne').classList.add('page-hidden');$('chapterList').classList.remove('page-hidden')});
 $('lessonRetry').addEventListener('click',()=>openLesson(lessonIndex));
 $('lessonNext').addEventListener('click',()=>openLesson(lessonIndex===lessonSteps.length-1?0:lessonIndex+1));
