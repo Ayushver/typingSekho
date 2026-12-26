@@ -62,9 +62,10 @@
   <div id="chapterList">
     <div class="learn-head"><div class="eyebrow">Learn English</div><h1>Learn Typing</h1><p>Build correct touch-typing habits one lesson at a time. Start slowly, use the right finger, and focus on accuracy.</p></div>
     <article class="chapter-card"><div><div class="eyebrow">English Typing</div><h2>Chapter 1 · Home Row</h2><p>Learn the home-row keys, finger positions, and basic typing patterns.</p></div><button class="btn primary" id="openChapter1">Open Chapter 1 →</button></article>
+    <article class="chapter-card"><div><div class="eyebrow">English Typing</div><h2>Chapter 4 · Lower Row</h2><p>Learn the lower-row keys with the correct fingers, practise words and names, and return to the home row after every reach.</p></div><button class="btn primary" id="openChapter4">Open Chapter 4 →</button></article>
   </div>
   <div id="chapterOne" class="page-hidden">
-    <div class="learn-head"><div class="eyebrow">English Typing / Chapter 1</div><h1>Chapter 1: Home Row</h1><p>Build accuracy before speed. Keep your fingers relaxed and return them to the home row after each reach.</p></div>
+    <div class="learn-head"><div class="eyebrow" id="lessonBreadcrumb">English Typing / Chapter 1</div><h1 id="lessonChapterTitle">Chapter 1: Home Row</h1><p id="lessonChapterDescription">Build accuracy before speed. Keep your fingers relaxed and return them to the home row after each reach.</p></div>
     <div class="lesson-nav" id="lessonNav"></div>
     <p class="lesson-help" id="lessonHelp"></p>
     <div class="lesson-line" id="lessonLine" aria-label="Typing exercise"></div>
@@ -139,7 +140,7 @@ function drawAnalysis(){
 $('card').addEventListener('click',()=>$('capture').focus());$('capture').addEventListener('keydown',handleKey);document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();$('capture').focus()}});$('restart').addEventListener('click',()=>resetTest(false));$('newPassage').addEventListener('click',()=>resetTest(true));$('closeResults').addEventListener('click',()=>$('overlay').classList.remove('show'));$('again').addEventListener('click',()=>resetTest(true));$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});resetTest(true);
 
 // Learn Typing / Chapter 1 — integrated touch-typing tutor
-const lessonSteps=[
+const chapterOneSteps=[
 {title:'Home Row Position',text:'fff jjj fff jjj',help:'Rest your fingers on A, S, D, F and J, K, L, ;. Feel the raised marks on F and J.'},
 {title:'Left Hand',text:'asdf asdf fdsa fdsa',help:'Use the left little finger for A, ring for S, middle for D and index for F. Return to the home row after each reach.'},
 {title:'Right Hand',text:'jkl; jkl; ;lkj ;lkj',help:'Use the right index finger for J, middle for K, ring for L and little finger for semicolon.'},
@@ -147,6 +148,16 @@ const lessonSteps=[
 {title:'Reach to G and H',text:'fgf jhj fghj hjfg',help:'Reach to G with the left index finger and H with the right index finger, then return to F and J.'},
 {title:'Home Row Words',text:'ask dad; all fall; salad; flask;',help:'Practise short words and punctuation. Accuracy comes first; speed improves with repetition.'},
 {title:'Free Practice',text:'',help:'Type any letter, number or punctuation mark. The keyboard and hand guide show the correct finger.'}
+];
+let lessonSteps=chapterOneSteps;
+const chapterFourSteps=[
+ {title:'Home Row Warm-up',text:'asdf jkl; asdf jkl;',help:'Rest your fingers on A, S, D, F and J, K, L, ;. Keep your fingers on the home row between reaches.'},
+ {title:'Left Hand Lower Row',text:'z x c v b z x c v b',help:'Z: left little finger. X: left ring finger. C: left middle finger. V and B: left index finger. After each key, return that finger to its home-row position.'},
+ {title:'Right Hand Lower Row',text:'n m , . / n m , . /',help:'N and M: right index finger. Comma: right middle finger. Full stop: right ring finger. Slash: right little finger. Return to the home row after every key.'},
+ {title:'Lower Row Drills',text:'zxcvb /.,mn zxcvb /.,mn',help:'Type each group slowly. Keep your other fingers resting on the home row and return the reaching finger after every key.'},
+ {title:'Everyday Words',text:'rat van cab box zoo man',help:'Practise each word without looking at the keyboard. Use the correct finger for every lower-row letter.'},
+ {title:'Names and Capital Letters',text:'Ganga Diwakar Neha',help:'Use Shift with the opposite little finger: right little finger for G and D; left little finger for N. Keep Shift held while typing the capital letter.'},
+ {title:'Free Practice',text:'',help:'Press any letter, number or punctuation key. The keyboard highlights the key and the finger to use. For capital letters and shifted symbols, use the opposite little finger for Shift.'}
 ];
 const fingerNames=['Left little finger','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right little finger','Thumb'];
 const fingerForKey={};
@@ -162,12 +173,17 @@ let lessonIndex=0,lessonPos=0,lessonErrors=0,lessonCorrect=0,lessonWrong=false,l
 const lessonCurrent=()=>lessonSteps[lessonIndex];
 function currentLessonTarget(){
  const ch=lessonCurrent().text?[...lessonCurrent().text][lessonPos]:lessonFreeKey;
- if(!ch)return null;const k=keyboardKeyData.find(x=>x.ch===ch);return k?{...k,ch}:null;
+ if(!ch)return null;
+ const physical=(ch==='<')?',':ch==='>'?'.':ch.toLowerCase();
+ const k=keyboardKeyData.find(x=>x.ch===physical);
+ if(!k)return null;
+ const shiftFinger=ch>='A'&&ch<='Z'?(k.finger<=3?7:0):((ch==='<'||ch==='>')?(k.finger<=3?7:0):null);
+ return {...k,ch,keyCh:physical,shiftFinger};
 }
 function drawLessonBoard(target){
  let svg='';
  keyboardKeyData.forEach(k=>{
-  const active=!!target&&target.ch===k.ch,label=k.ch===' '?'SPACE':k.ch.toUpperCase();
+  const active=!!target&&target.keyCh===k.ch,label=k.ch===' '?'SPACE':(k.ch===','?',  <':k.ch==='.'?'.  >':k.ch.toUpperCase());
   svg+='<g><rect x="'+k.x+'" y="'+k.y+'" width="'+k.w+'" height="'+k.h+'" rx="7" fill="'+(active?'#b83232':'#303947')+'" stroke="'+(active?'#ff7770':'#687487')+'" stroke-width="1.4"/><text x="'+(k.x+k.w/2)+'" y="'+(k.y+27)+'" fill="#f4f6fa" font-size="'+(k.ch===' '?10:14)+'">'+label+'</text>';
   if(k.ch==='f'||k.ch==='j')svg+='<rect x="'+(k.x+13)+'" y="'+(k.y+35)+'" width="18" height="3" rx="1.5" fill="#e5e9ef"/>';
   svg+='</g>';
@@ -181,6 +197,10 @@ function drawLessonBoard(target){
   svg+='<path d="'+d+'" fill="none" stroke="#8b5947" stroke-width="25" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+(active?'#ffd0a8':'#e9b99b')+'" stroke-width="19" stroke-linecap="round"/>';
   if(active)svg+='<circle class="finger-light" cx="'+p[2]+'" cy="'+p[3]+'" r="12"/>';
  });
+ if(target&&target.shiftFinger!==null&&target.shiftFinger!==undefined){
+  const shiftX=target.shiftFinger===0?18:568;
+  svg+='<rect x="'+shiftX+'" y="218" width="92" height="38" rx="7" fill="#704b35" stroke="#ffb16e" stroke-width="2"/><text x="'+(shiftX+46)+'" y="242" fill="#fff1df">SHIFT</text>';
+ }
  svg+='<text x="105" y="490" fill="#d6dce5" font-size="12">LEFT HAND</text><text x="555" y="490" fill="#d6dce5" font-size="12">RIGHT HAND</text>';
  $('lessonSvg').setAttribute('viewBox','0 0 680 505');$('lessonSvg').innerHTML=svg;
 }
@@ -190,7 +210,12 @@ function renderLessonProgress(){
  $('lessonLine').innerHTML='';
  if(step.text)chars.forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch===' '?'␣':ch;if(i<lessonPos)sp.className='done';if(i===lessonPos)sp.className=lessonWrong?'now bad':'now';$('lessonLine').appendChild(sp)});
  else{const sp=document.createElement('span');sp.textContent=lessonFreeKey?'Last key: '+lessonFreeKey.toUpperCase():'Start typing to see the finger guide';$('lessonLine').appendChild(sp)}
- const target=currentLessonTarget();$('lessonHint').textContent=target?'Press '+(target.ch===' '?'SPACE':target.ch.toUpperCase())+' with your '+fingerNames[target.finger]+'.':(step.text&&lessonPos>=chars.length?'Lesson complete! Continue to the next lesson.':'Press a key to begin.');
+ const target=currentLessonTarget();
+ if(target){
+  const keyName=target.ch===' '?'SPACE':target.ch;
+  const shiftText=target.shiftFinger!==null&&target.shiftFinger!==undefined?' Hold Shift with your '+fingerNames[target.shiftFinger]+', then ':' ';
+  $('lessonHint').textContent='Press '+keyName.toUpperCase()+' with your '+fingerNames[target.finger]+'.'+shiftText+'Return the finger to the home row after the key.';
+ }else $('lessonHint').textContent=(step.text&&lessonPos>=chars.length)?'Lesson complete! Continue to the next lesson.':'Press a key to begin.';
  const attempted=lessonCorrect+lessonErrors;$('lessonAccuracy').textContent=(attempted?Math.round(lessonCorrect/attempted*100):100)+'%';
  const mins=lessonStart?Math.max((lessonNow-lessonStart)/60000,1/60000):0;$('lessonWpm').textContent=(mins?Math.round((lessonCorrect/5)/mins):0)+' WPM';$('lessonErrors').textContent=lessonErrors;
  $('lessonNext').textContent=lessonIndex===lessonSteps.length-1?'Restart Chapter ↻':'Next lesson →';drawLessonBoard(target);
@@ -200,14 +225,15 @@ function onLessonKey(e){
  if($('learnPage').classList.contains('page-hidden')||$('chapterOne').classList.contains('page-hidden'))return;
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.key.length!==1)return;
  const ch=e.key===' '?' ':e.key.toLowerCase();if(!keyboardKeyData.some(k=>k.ch===ch))return;e.preventDefault();lessonFreeKey=ch;
- if(lessonCurrent().text){const chars=[...lessonCurrent().text];if(lessonPos>=chars.length)return;if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now();if(ch===chars[lessonPos]){lessonPos++;lessonCorrect++;lessonWrong=false}else{lessonErrors++;lessonWrong=true}}
+ if(lessonCurrent().text){const chars=[...lessonCurrent().text];if(lessonPos>=chars.length)return;if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now();const expected=chars[lessonPos];const accepted=expected>='A'&&expected<='Z'?e.key===expected&&e.shiftKey:ch===expected.toLowerCase();if(accepted){lessonPos++;lessonCorrect++;lessonWrong=false}else{lessonErrors++;lessonWrong=true}}
  else{if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now()}
  renderLessonProgress();
 }
 function showLearn(){$('main').classList.add('page-hidden');$('learnPage').classList.remove('page-hidden');$('practiceNav').classList.remove('active');$('learnNav').classList.add('active');$('chapterList').classList.remove('page-hidden');$('chapterOne').classList.add('page-hidden')}
 function showPractice(){$('learnPage').classList.add('page-hidden');$('main').classList.remove('page-hidden');$('learnNav').classList.remove('active');$('practiceNav').classList.add('active')}
 $('practiceNav').addEventListener('click',showPractice);$('learnNav').addEventListener('click',showLearn);
-$('openChapter1').addEventListener('click',()=>{$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
+$('openChapter1').addEventListener('click',()=>{lessonSteps=chapterOneSteps;$('lessonBreadcrumb').textContent='English Typing / Chapter 1';$('lessonChapterTitle').textContent='Chapter 1: Home Row';$('lessonChapterDescription').textContent='Build accuracy before speed. Keep your fingers relaxed and return them to the home row after each reach.';$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
+$('openChapter4').addEventListener('click',()=>{lessonSteps=chapterFourSteps;$('lessonBreadcrumb').textContent='English Typing / Chapter 4';$('lessonChapterTitle').textContent='Chapter 4: Lower Row';$('lessonChapterDescription').textContent='Learn the lower-row keys with the correct fingers. Return each finger to the home row after every reach.';$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
 $('lessonBack').addEventListener('click',()=>{$('chapterOne').classList.add('page-hidden');$('chapterList').classList.remove('page-hidden')});
 $('lessonRetry').addEventListener('click',()=>openLesson(lessonIndex));
 $('lessonNext').addEventListener('click',()=>openLesson(lessonIndex===lessonSteps.length-1?0:lessonIndex+1));
