@@ -8,10 +8,43 @@
 :root{--bg:#111318;--panel:#191c23;--panel2:#222630;--text:#e7e9ee;--muted:#858d9a;--gold:#e8b86d;--green:#9dcc8b;--red:#e47b7b;--line:#2d333e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.shell{max-width:1120px;margin:auto;padding:28px 28px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}.brand{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:800;letter-spacing:-.5px}.logo{width:36px;height:36px;border-radius:10px;background:var(--gold);color:#171717;display:grid;place-items:center;font-weight:900}.brand span{color:var(--gold)}.tag{font-size:11px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.eyebrow{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-1.7px;margin:8px 0}.intro p{color:var(--muted);max-width:650px;margin:0}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:30px 0 18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.tool-label{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-right:5px}.duration{background:transparent;border:1px solid transparent;color:#aab1bd;border-radius:8px;padding:8px 11px;font:600 12px var(--mono);cursor:pointer}.duration:hover{background:var(--panel2);color:white}.duration.active{color:var(--gold);background:#e8b86d1c;border-color:#e8b86d55}.topic{margin-left:auto;color:#bbc1cb;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 16px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.stat strong{display:block;color:var(--gold);font:650 25px var(--mono);margin-top:4px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:27px 30px 23px;min-height:285px;cursor:text}.cardhead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}.cardhead b{color:var(--gold)}#passage{font:21px/1.95 var(--mono);color:#727b89;letter-spacing:.01em;word-break:break-word;user-select:none}.char{border-radius:2px}.char.correct{color:var(--text)}.char.wrong{color:var(--red);background:#e47b7b20}.char.current{border-left:2px solid var(--gold);margin-left:-2px;animation:blink 1s steps(2,start) infinite}@keyframes blink{50%{border-color:transparent}}.hint{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:11px}.hint kbd{font:10px var(--mono);background:var(--panel2);border:1px solid var(--line);padding:3px 6px;border-radius:5px}.capture{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.actions{display:flex;justify-content:center;gap:12px;margin:22px 0 48px}.btn{border:0;border-radius:9px;padding:11px 17px;font-weight:750;cursor:pointer}.btn.primary{background:var(--gold);color:#1c1a16}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:#c5cbd4}.footer{border-top:1px solid var(--line);padding-top:19px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}.footer b{color:#b9c0ca}.overlay{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:#05070acc;z-index:4}.overlay.show{display:grid}.modal{width:min(520px,100%);background:#1a1e26;border:1px solid #343b47;border-radius:18px;padding:28px;box-shadow:0 24px 90px #0009}.modal h2{margin:5px 0;font-size:26px}.modal p{margin:0;color:var(--muted);font-size:13px}.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}.result{background:var(--panel2);border-radius:10px;padding:14px}.result small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.result strong{font:700 26px var(--mono);color:var(--gold)}.modalactions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.mistake-summary{margin:14px 0 20px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}.mistake-summary h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}.mistake-rows{display:grid;gap:7px}.mistake-row{display:flex;justify-content:space-between;gap:12px;font:12px var(--mono);color:var(--text)}.mistake-row strong{color:var(--red)}.mistake-empty{font-size:12px;color:var(--muted)}.topnav{display:flex;gap:8px}.navbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}.navbtn.active{border-color:#e8b86d77;color:var(--gold)}.analysis{display:none;margin:24px 0 48px}.analysis.show{display:block}.analysishead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.analysis h2{margin:5px 0;font-size:30px}.analysis p{color:var(--muted)}.analysisgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.analysisbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.analysisbox h3{margin:0 0 12px;font-size:16px}.keychart{width:100%;height:240px;display:block}.keylist{display:flex;flex-wrap:wrap;gap:8px}.keypill{background:var(--panel2);border:1px solid var(--line);padding:8px 11px;border-radius:8px;font:12px var(--mono)}.recommend{color:var(--muted);font-size:13px}.analysisactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}@media(min-width:681px){#passage{font-size:25px;line-height:1.85}.card{padding:30px 34px 27px}}@media(max-width:680px){.analysisgrid{grid-template-columns:1fr}.topnav{gap:5px}.navbtn{padding:7px 9px;font-size:12px}}
 @media(max-width:680px){.shell{padding:20px 15px 30px}.top{margin-bottom:42px}.tag{display:none}.toolbar{gap:5px;padding:10px}.tool-label{width:100%}.duration{padding:7px 9px}.topic{margin-left:0}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:20px 17px;min-height:310px}#passage{font-size:17px;line-height:1.9}.footer{flex-direction:column}.hint{font-size:10px}}
+
+/* Learn Typing navigation and Chapter 1 */
+.app-layout{display:grid;grid-template-columns:176px minmax(0,1fr);gap:22px;align-items:start}
+.side-nav{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.side-title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:5px 8px 10px}
+.side-link{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);padding:10px;border-radius:8px;font:650 13px system-ui;cursor:pointer}
+.side-link:hover,.side-link.active{background:var(--panel2);border-color:var(--line);color:var(--gold)}
+.side-link.sub{padding-left:22px;font-weight:550}
+.page-hidden{display:none!important}
+.learn-head h1{font-size:clamp(28px,4vw,38px);margin:4px 0 8px}
+.learn-head p,.lesson-help{color:var(--muted)}
+.chapter-card{margin-top:22px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.chapter-card h2{margin:0 0 4px;font-size:19px}.chapter-card p{margin:0;color:var(--muted);font-size:13px}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.lesson-nav button,.lesson-actions button{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:8px;cursor:pointer}
+.lesson-nav button.on{background:#e8b86d1c;border-color:#e8b86d77;color:var(--gold)}
+.lesson-line{font:24px/1.8 var(--mono);letter-spacing:.03em;overflow-wrap:anywhere;margin:16px 0}
+.lesson-line span{display:inline-block;min-width:.7em;text-align:center}
+.lesson-line .done{color:var(--green)}.lesson-line .now{border-bottom:3px solid var(--gold)}.lesson-line .bad{background:#e47b7b35;color:var(--red)}
+.lesson-hint{color:var(--gold);font-weight:700;min-height:26px}
+.lesson-board{background:#11151c;border:1px solid var(--line);border-radius:14px;padding:12px;overflow:hidden}
+.lesson-board svg{display:block;width:100%;height:auto;max-height:520px}
+.lesson-board text{font:600 13px system-ui;text-anchor:middle}
+.lesson-board .hand-edge{fill:none;stroke:#9b6248;stroke-width:28;stroke-linecap:round}
+.lesson-board .hand-skin{fill:none;stroke:#e9b894;stroke-width:22;stroke-linecap:round}
+.lesson-board .hand-skin.active{stroke:#f28b7d}
+.lesson-board .palm{fill:#e9b894;stroke:#9b6248;stroke-width:3}
+.lesson-board .finger-light{fill:#ff3434;animation:lessonBlink .65s infinite alternate}
+@keyframes lessonBlink{to{opacity:.2}}
+.lesson-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.lesson-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:16px}
+.lesson-stats b{color:var(--gold)}
+@media(max-width:760px){.app-layout{grid-template-columns:1fr;gap:12px}.side-nav{position:static;display:flex;align-items:center;gap:5px;overflow-x:auto;padding:7px}.side-title{display:none}.side-link{white-space:nowrap;width:auto;padding:8px 10px}.side-link.sub{padding-left:10px}.lesson-board{padding:5px}.lesson-line{font-size:19px}}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="shell"><div class="app-layout"><aside class="side-nav" aria-label="Main navigation"><div class="side-title">Learning</div><button class="side-link active" id="practiceNav">Typing Practice</button><button class="side-link" id="learnNav">Learn Typing</button></aside><div class="app-content">
 <header class="top"><div class="brand"><div class="logo">T</div><div>type<span>master</span></div></div><div class="topnav"><div class="tag">Practice with purpose · Improve every day</div></div></header>
 <main>
 
@@ -25,6 +58,23 @@
 </section>
 <div class="actions"><button class="btn secondary" id="restart">↻ Restart test</button><button class="btn primary" id="newPassage">New passage →</button></div>
 </main>
+<section id="learnPage" class="page-hidden">
+  <div id="chapterList">
+    <div class="learn-head"><div class="eyebrow">Learn English</div><h1>Learn Typing</h1><p>Build correct touch-typing habits one lesson at a time. Start slowly, use the right finger, and focus on accuracy.</p></div>
+    <article class="chapter-card"><div><div class="eyebrow">English Typing</div><h2>Chapter 1 · Home Row</h2><p>Learn the home-row keys, finger positions, and basic typing patterns.</p></div><button class="btn primary" id="openChapter1">Open Chapter 1 →</button></article>
+  </div>
+  <div id="chapterOne" class="page-hidden">
+    <div class="learn-head"><div class="eyebrow">English Typing / Chapter 1</div><h1>Chapter 1: Home Row</h1><p>Build accuracy before speed. Keep your fingers relaxed and return them to the home row after each reach.</p></div>
+    <div class="lesson-nav" id="lessonNav"></div>
+    <p class="lesson-help" id="lessonHelp"></p>
+    <div class="lesson-line" id="lessonLine" aria-label="Typing exercise"></div>
+    <p class="lesson-hint" id="lessonHint" aria-live="polite">Press a key to begin.</p>
+    <div class="lesson-board"><svg id="lessonSvg" viewBox="0 0 660 500" role="img" aria-label="Keyboard and finger guidance"></svg></div>
+    <div class="lesson-stats"><span>Accuracy: <b id="lessonAccuracy">100%</b></span><span>Speed: <b id="lessonWpm">0 WPM</b></span><span>Errors: <b id="lessonErrors">0</b></span></div>
+    <div class="lesson-actions"><button id="lessonBack">← All chapters</button><button id="lessonRetry">Restart lesson</button><button id="lessonNext">Next lesson →</button></div>
+  </div>
+</section>
+</div></div>
 
 <footer class="footer"><span><b>TypeMaster</b> · A calmer way to get faster.</span><span>Built for focus, accuracy and progress.</span></footer>
 </div>
@@ -87,5 +137,56 @@ function drawAnalysis(){
 }
 
 $('card').addEventListener('click',()=>$('capture').focus());$('capture').addEventListener('keydown',handleKey);document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();$('capture').focus()}});$('restart').addEventListener('click',()=>resetTest(false));$('newPassage').addEventListener('click',()=>resetTest(true));$('closeResults').addEventListener('click',()=>$('overlay').classList.remove('show'));$('again').addEventListener('click',()=>resetTest(true));$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});resetTest(true);
+
+// Learn Typing / Chapter 1 (integrated into the existing static site)
+const lessonSteps=[
+ {title:'Finger Position',text:'fj fj jf jf',help:'Place your left fingers on A S D F and your right fingers on J K L ;. Feel the raised marks on F and J.'},
+ {title:'Left Hand',text:'asdf fdsa asdf fdsa',help:'Use one finger for each home-row key. Return each finger to its home position.'},
+ {title:'Right Hand',text:'jkl; ;lkj jkl; ;lkj',help:'Use your right index finger for J and your right little finger for semicolon.'},
+ {title:'Both Hands',text:'asdf jkl; asdf jkl;',help:'Use your thumbs for the space bar. Keep your wrists relaxed.'},
+ {title:'G and H',text:'fgf jhj fg hj gh gh',help:'Reach to G with the left index finger and H with the right index finger, then return to F and J.'},
+ {title:'Words',text:'a sad lad; ask dad; all fall;',help:'Look at the screen, not at your keyboard. Aim for correct, steady typing.'},
+ {title:'Free Practice',text:'',help:'Press any letter, number, or punctuation key to see the suggested finger.'}
+];
+const fingerNames=['Left little finger','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right little finger','Left thumb','Right thumb'];
+const fingerCoords=[[78,430,68,350,'A'],[118,420,114,320,'S'],[158,420,160,305,'D'],[196,425,206,325,'F'],[464,425,454,325,'J'],[502,420,500,305,'K'],[542,420,546,320,'L'],[582,430,592,350,';'],[205,462,272,420,''],[455,462,388,420,'']];
+const lessonRows=['1234567890','qwertyuiop','asdfghjkl;','zxcvbnm,./'];
+const lessonOffsets=[20,46,60,88], lessonFinger=[0,1,2,3,3,4,4,5,6,7];
+const lessonKeys=lessonRows.flatMap((row,r)=>[...row].map((ch,i)=>({ch,x:lessonOffsets[r]+i*56,y:10+r*56,w:50,finger:lessonFinger[i]})));
+lessonKeys.push({ch:' ',x:200,y:237,w:300,finger:9});
+let lessonIndex=0,lessonPos=0,lessonErrors=0,lessonWrong=false,lessonStart=0,lessonNow=0,lessonFreeKey='';
+const lessonCurrent=()=>lessonSteps[lessonIndex];
+const lessonTarget=()=>{const ch=lessonCurrent().text?[...lessonCurrent().text][lessonPos]:lessonFreeKey;return lessonKeys.find(k=>k.ch===ch)};
+function drawLesson(){
+ const step=lessonCurrent(),chars=[...step.text];$('lessonHelp').textContent=step.help;
+ $('lessonNav').innerHTML='';lessonSteps.forEach((st,i)=>{const b=document.createElement('button');b.textContent=st.title;b.className=i===lessonIndex?'on':'';b.addEventListener('click',()=>openLesson(i));$('lessonNav').appendChild(b)});
+ $('lessonLine').innerHTML='';chars.forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch===' '?'␣':ch;if(i<lessonPos)span.className='done';if(i===lessonPos)span.className=lessonWrong?'now bad':'now';$('lessonLine').appendChild(span)});
+ const target=lessonTarget();$('lessonHint').textContent=target?((target.ch===' '?'SPACE':target.ch.toUpperCase())+': use '+fingerNames[target.finger]):(step.text&&lessonPos>=chars.length?'Lesson complete.':'Press a key to see its finger guide.');
+ $('lessonAccuracy').textContent=(lessonPos+lessonErrors?Math.round(lessonPos/(lessonPos+lessonErrors)*100):100)+'%';
+ const mins=(lessonNow-lessonStart)/60000;$('lessonWpm').textContent=(mins>.02?Math.round(lessonPos/5/mins):0)+' WPM';$('lessonErrors').textContent=lessonErrors;
+ let svg='';
+ lessonKeys.forEach(k=>{const active=target&&target.ch===k.ch;svg+=`<rect x="${k.x}" y="${k.y}" width="${k.w}" height="50" rx="7" fill="${active?'#b92727':'#252b35'}" stroke="#657080" stroke-width="1.5"/><rect x="${k.x+2}" y="${k.y+3}" width="${k.w-4}" height="42" rx="5" fill="${active?'#d33a3a':'#343c49'}"/><text x="${k.x+k.w/2}" y="${k.y+31}" fill="#f3f5f8">${k.ch===' '?'SPACE':k.ch.toUpperCase()}</text>`;
+ if(k.ch==='f'||k.ch==='j')svg+=`<rect x="${k.x+15}" y="${k.y+40}" width="20" height="4" rx="2" fill="#d8dce3"/>`;
+ });
+ svg+='<rect class="palm" x="60" y="398" width="154" height="92" rx="42"/><rect class="palm" x="446" y="398" width="154" height="92" rx="42"/>';
+ fingerCoords.forEach(([bx,by,x,y,label],i)=>{const active=target&&target.finger===i;svg+=`<path class="hand-edge" d="M${bx} ${by} L${x} ${y}"/><path class="hand-skin ${active?'active':''}" d="M${bx} ${by} L${x} ${y}"/>`;if(active)svg+=`<circle class="finger-light" cx="${x}" cy="${y}" r="13"/>`;svg+=`<text x="${x}" y="${y+5}" fill="${active?'#fff':'#5a3220'}">${label}</text>`;});
+ $('lessonSvg').innerHTML=svg;
+}
+function openLesson(i){lessonIndex=Math.max(0,Math.min(i,lessonSteps.length-1));lessonPos=0;lessonErrors=0;lessonWrong=false;lessonStart=0;lessonNow=0;lessonFreeKey='';drawLesson()}
+function onLessonKey(e){
+ if($('learnPage').classList.contains('page-hidden')||$('chapterOne').classList.contains('page-hidden'))return;
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.key.length!==1)return;
+ const ch=e.key.toLowerCase();if(!lessonKeys.some(k=>k.ch===ch))return;e.preventDefault();lessonFreeKey=ch;
+ if(lessonCurrent().text){const chars=[...lessonCurrent().text];if(lessonPos>=chars.length)return;if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now();if(ch===chars[lessonPos]){lessonPos++;lessonWrong=false}else{lessonErrors++;lessonWrong=true}}
+ drawLesson();
+}
+function showLearn(){ $('main').classList.add('page-hidden');$('learnPage').classList.remove('page-hidden');$('practiceNav').classList.remove('active');$('learnNav').classList.add('active');$('chapterList').classList.remove('page-hidden');$('chapterOne').classList.add('page-hidden')}
+function showPractice(){ $('learnPage').classList.add('page-hidden');$('main').classList.remove('page-hidden');$('learnNav').classList.remove('active');$('practiceNav').classList.add('active')}
+$('practiceNav').addEventListener('click',showPractice);$('learnNav').addEventListener('click',showLearn);
+$('openChapter1').addEventListener('click',()=>{$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
+$('lessonBack').addEventListener('click',()=>{$('chapterOne').classList.add('page-hidden');$('chapterList').classList.remove('page-hidden')});
+$('lessonRetry').addEventListener('click',()=>openLesson(lessonIndex));
+$('lessonNext').addEventListener('click',()=>openLesson(Math.min(lessonIndex+1,lessonSteps.length-1)));
+document.addEventListener('keydown',onLessonKey);
 </script>
 </body></html>
