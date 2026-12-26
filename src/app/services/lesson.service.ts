@@ -12,5 +12,5 @@ import {Injectable} from '@angular/core';import {Lesson,KeyboardKey} from '../mo
  private readonly fingerMap:Record<string,number>=this.createFingerMap();readonly keys:KeyboardKey[]=this.buildKeyboard();
  fingerFor(key:string){return this.fingerMap[key.toLowerCase()]??(key==='"'?7:8);}
  private createFingerMap(){const m:Record<string,number>={};['1qaz','2wsx','3edc','4rfv5tgb','6yhn7ujm','8ik,','9ol.',"0p;/'-=[]\\"].forEach((g,i)=>[...g].forEach(k=>m[k]=i));m[' ']=8;m['"']=7;return m;}
- private buildKeyboard(){const rows=[{keys:'1234567890-=',offset:0},{keys:'qwertyuiop[]',offset:14},{keys:"asdfghjkl;'",offset:28},{keys:'zxcvbnm,./',offset:48}];const out:KeyboardKey[]=[];rows.forEach((r,ri)=>[...r.keys].forEach((ch,i)=>out.push({ch,x:14+r.offset+i*48,y:ri*52,w:44,h:43,finger:this.fingerFor(ch)})));out.push({ch:' ',x:174,y:214,w:290,h:43,finger:8});return out;}
+ private buildKeyboard(){const rows=[{keys:'1234567890-=',offset:0},{keys:'qwertyuiop[]',offset:14},{keys:"asdfghjkl;'",offset:28},{keys:'zxcvbnm,./',offset:48}];const out:KeyboardKey[]=[];rows.forEach((r,ri)=>[...r.keys].forEach((ch,i)=>out.push({ch,x:14+r.offset+i*48,y:ri*52,w:44,h:43,finger:this.fingerFor(ch)})));out.push({ch:'⇧',x:14,y:214,w:100,h:43,finger:0});out.push({ch:' ',x:174,y:214,w:290,h:43,finger:8});out.push({ch:'⇧',x:514,y:214,w:140,h:43,finger:7});return out;}
 }
