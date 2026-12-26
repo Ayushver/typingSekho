@@ -1,21 +1,35 @@
-# TypeMaster
+# TypingSekho — Angular
 
-A lightweight, responsive, browser-only typing practice app.
+TypingSekho is being migrated from a single-file static page to a modular Angular application.
 
-## Features
-- Timed sessions: 20s, 30s, 60s, 90s, 120s, 5m, 10m and 15m
-- Timer starts with the first keystroke
-- Fresh meaningful passages from a built-in passage bank
-- Live WPM, accuracy and error tracking
-- Character-level correct and incorrect highlighting
-- Cumulative statistics continue across multiple passages in one session
-- Restart, new passage and results summary
-- Responsive dark interface with gold accents
+## Requirements
+- Node.js 20.11+ (or a current supported LTS)
+- npm
 
-## Run locally
-Open `index.html` in a modern browser. No build step, backend, database, login or environment variables are required.
+## Local development
+```bash
+npm install
+npm start
+```
+Open the local URL printed by Angular CLI.
 
-## Deploy on Vercel
-Import this repository into Vercel. The included `vercel.json` sets this project up as a static site and serves `index.html` from the repository root. No Angular build, package installation, environment variables, or backend are needed.
+## Production build
+```bash
+npm run build
+```
+The production output is generated in `dist/typingsekho/browser`.
 
-All practice logic runs in the browser. Progress is not sent to a server.
+## Project structure
+- `src/app/pages` — route-level pages: typing practice, Learn Typing, Chapter 1
+- `src/app/components` — reusable UI components, including statistics and keyboard/hand guide
+- `src/app/services` — typing engine and lesson/finger-mapping data
+- `src/app/models` — shared TypeScript interfaces
+- `src/app/data` — typing passages
+- `src/styles.css` — global design tokens and base styles
+
+## Routes
+- `/practice` — timed typing practice
+- `/learn` — chapter list
+- `/learn/chapter-1` — seven home-row lessons
+
+Vercel is configured to build the Angular app and serve the generated browser output.
