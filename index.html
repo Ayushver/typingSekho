@@ -138,55 +138,79 @@ function drawAnalysis(){
 
 $('card').addEventListener('click',()=>$('capture').focus());$('capture').addEventListener('keydown',handleKey);document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();$('capture').focus()}});$('restart').addEventListener('click',()=>resetTest(false));$('newPassage').addEventListener('click',()=>resetTest(true));$('closeResults').addEventListener('click',()=>$('overlay').classList.remove('show'));$('again').addEventListener('click',()=>resetTest(true));$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});resetTest(true);
 
-// Learn Typing / Chapter 1 (integrated into the existing static site)
+// Learn Typing / Chapter 1 — integrated touch-typing tutor
 const lessonSteps=[
- {title:'Finger Position',text:'fj fj jf jf',help:'Place your left fingers on A S D F and your right fingers on J K L ;. Feel the raised marks on F and J.'},
- {title:'Left Hand',text:'asdf fdsa asdf fdsa',help:'Use one finger for each home-row key. Return each finger to its home position.'},
- {title:'Right Hand',text:'jkl; ;lkj jkl; ;lkj',help:'Use your right index finger for J and your right little finger for semicolon.'},
- {title:'Both Hands',text:'asdf jkl; asdf jkl;',help:'Use your thumbs for the space bar. Keep your wrists relaxed.'},
- {title:'G and H',text:'fgf jhj fg hj gh gh',help:'Reach to G with the left index finger and H with the right index finger, then return to F and J.'},
- {title:'Words',text:'a sad lad; ask dad; all fall;',help:'Look at the screen, not at your keyboard. Aim for correct, steady typing.'},
- {title:'Free Practice',text:'',help:'Press any letter, number, or punctuation key to see the suggested finger.'}
+{title:'Home Row Position',text:'fff jjj fff jjj',help:'Rest your fingers on A, S, D, F and J, K, L, ;. Feel the raised marks on F and J.'},
+{title:'Left Hand',text:'asdf asdf fdsa fdsa',help:'Use the left little finger for A, ring for S, middle for D and index for F. Return to the home row after each reach.'},
+{title:'Right Hand',text:'jkl; jkl; ;lkj ;lkj',help:'Use the right index finger for J, middle for K, ring for L and little finger for semicolon.'},
+{title:'Both Hands',text:'asdf jkl; asdf jkl;',help:'Type with both hands. Use either thumb for the space bar. Keep wrists relaxed and eyes on the screen.'},
+{title:'Reach to G and H',text:'fgf jhj fghj hjfg',help:'Reach to G with the left index finger and H with the right index finger, then return to F and J.'},
+{title:'Home Row Words',text:'ask dad; all fall; salad; flask;',help:'Practise short words and punctuation. Accuracy comes first; speed improves with repetition.'},
+{title:'Free Practice',text:'',help:'Type any letter, number or punctuation mark. The keyboard and hand guide show the correct finger.'}
 ];
-const fingerNames=['Left little finger','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right little finger','Left thumb','Right thumb'];
-const fingerCoords=[[78,430,68,350,'A'],[118,420,114,320,'S'],[158,420,160,305,'D'],[196,425,206,325,'F'],[464,425,454,325,'J'],[502,420,500,305,'K'],[542,420,546,320,'L'],[582,430,592,350,';'],[205,462,272,420,''],[455,462,388,420,'']];
-const lessonRows=['1234567890','qwertyuiop','asdfghjkl;','zxcvbnm,./'];
-const lessonOffsets=[20,46,60,88], lessonFinger=[0,1,2,3,3,4,4,5,6,7];
-const lessonKeys=lessonRows.flatMap((row,r)=>[...row].map((ch,i)=>({ch,x:lessonOffsets[r]+i*56,y:10+r*56,w:50,finger:lessonFinger[i]})));
-lessonKeys.push({ch:' ',x:200,y:237,w:300,finger:9});
-let lessonIndex=0,lessonPos=0,lessonErrors=0,lessonWrong=false,lessonStart=0,lessonNow=0,lessonFreeKey='';
+const fingerNames=['Left little finger','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right little finger','Thumb'];
+const fingerForKey={};
+'1qaz'.split('').forEach(k=>fingerForKey[k]=0);'2wsx'.split('').forEach(k=>fingerForKey[k]=1);'3edc'.split('').forEach(k=>fingerForKey[k]=2);
+'4rfv5tgb'.split('').forEach(k=>fingerForKey[k]=3);'6yhn7ujm'.split('').forEach(k=>fingerForKey[k]=4);
+'8ik,'.split('').forEach(k=>fingerForKey[k]=5);'9ol.'.split('').forEach(k=>fingerForKey[k]=6);
+"0p;/'-=[]\\".split('').forEach(k=>fingerForKey[k]=7);fingerForKey[' ']=8;
+const keyboardRows=[{keys:'1234567890-=',offset:0},{keys:'qwertyuiop[]',offset:14},{keys:"asdfghjkl;'",offset:28},{keys:'zxcvbnm,./',offset:48}];
+const keyboardKeyData=[];
+keyboardRows.forEach((r,ri)=>[...r.keys].forEach((ch,i)=>keyboardKeyData.push({ch,x:14+r.offset+i*48,y:ri*52,w:44,h:43,finger:fingerForKey[ch]??7})));
+keyboardKeyData.push({ch:' ',x:174,y:214,w:290,h:43,finger:8});
+let lessonIndex=0,lessonPos=0,lessonErrors=0,lessonCorrect=0,lessonWrong=false,lessonStart=0,lessonNow=0,lessonFreeKey='';
 const lessonCurrent=()=>lessonSteps[lessonIndex];
-const lessonTarget=()=>{const ch=lessonCurrent().text?[...lessonCurrent().text][lessonPos]:lessonFreeKey;return lessonKeys.find(k=>k.ch===ch)};
-function drawLesson(){
- const step=lessonCurrent(),chars=[...step.text];$('lessonHelp').textContent=step.help;
- $('lessonNav').innerHTML='';lessonSteps.forEach((st,i)=>{const b=document.createElement('button');b.textContent=st.title;b.className=i===lessonIndex?'on':'';b.addEventListener('click',()=>openLesson(i));$('lessonNav').appendChild(b)});
- $('lessonLine').innerHTML='';chars.forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch===' '?'␣':ch;if(i<lessonPos)span.className='done';if(i===lessonPos)span.className=lessonWrong?'now bad':'now';$('lessonLine').appendChild(span)});
- const target=lessonTarget();$('lessonHint').textContent=target?((target.ch===' '?'SPACE':target.ch.toUpperCase())+': use '+fingerNames[target.finger]):(step.text&&lessonPos>=chars.length?'Lesson complete.':'Press a key to see its finger guide.');
- $('lessonAccuracy').textContent=(lessonPos+lessonErrors?Math.round(lessonPos/(lessonPos+lessonErrors)*100):100)+'%';
- const mins=(lessonNow-lessonStart)/60000;$('lessonWpm').textContent=(mins>.02?Math.round(lessonPos/5/mins):0)+' WPM';$('lessonErrors').textContent=lessonErrors;
- let svg='';
- lessonKeys.forEach(k=>{const active=target&&target.ch===k.ch;svg+=`<rect x="${k.x}" y="${k.y}" width="${k.w}" height="50" rx="7" fill="${active?'#b92727':'#252b35'}" stroke="#657080" stroke-width="1.5"/><rect x="${k.x+2}" y="${k.y+3}" width="${k.w-4}" height="42" rx="5" fill="${active?'#d33a3a':'#343c49'}"/><text x="${k.x+k.w/2}" y="${k.y+31}" fill="#f3f5f8">${k.ch===' '?'SPACE':k.ch.toUpperCase()}</text>`;
- if(k.ch==='f'||k.ch==='j')svg+=`<rect x="${k.x+15}" y="${k.y+40}" width="20" height="4" rx="2" fill="#d8dce3"/>`;
- });
- svg+='<rect class="palm" x="60" y="398" width="154" height="92" rx="42"/><rect class="palm" x="446" y="398" width="154" height="92" rx="42"/>';
- fingerCoords.forEach(([bx,by,x,y,label],i)=>{const active=target&&target.finger===i;svg+=`<path class="hand-edge" d="M${bx} ${by} L${x} ${y}"/><path class="hand-skin ${active?'active':''}" d="M${bx} ${by} L${x} ${y}"/>`;if(active)svg+=`<circle class="finger-light" cx="${x}" cy="${y}" r="13"/>`;svg+=`<text x="${x}" y="${y+5}" fill="${active?'#fff':'#5a3220'}">${label}</text>`;});
- $('lessonSvg').innerHTML=svg;
+function currentLessonTarget(){
+ const ch=lessonCurrent().text?[...lessonCurrent().text][lessonPos]:lessonFreeKey;
+ if(!ch)return null;const k=keyboardKeyData.find(x=>x.ch===ch);return k?{...k,ch}:null;
 }
-function openLesson(i){lessonIndex=Math.max(0,Math.min(i,lessonSteps.length-1));lessonPos=0;lessonErrors=0;lessonWrong=false;lessonStart=0;lessonNow=0;lessonFreeKey='';drawLesson()}
+function drawLessonBoard(target){
+ let svg='';
+ keyboardKeyData.forEach(k=>{
+  const active=!!target&&target.ch===k.ch,label=k.ch===' '?'SPACE':k.ch.toUpperCase();
+  svg+='<g><rect x="'+k.x+'" y="'+k.y+'" width="'+k.w+'" height="'+k.h+'" rx="7" fill="'+(active?'#b83232':'#303947')+'" stroke="'+(active?'#ff7770':'#687487')+'" stroke-width="1.4"/><text x="'+(k.x+k.w/2)+'" y="'+(k.y+27)+'" fill="#f4f6fa" font-size="'+(k.ch===' '?10:14)+'">'+label+'</text>';
+  if(k.ch==='f'||k.ch==='j')svg+='<rect x="'+(k.x+13)+'" y="'+(k.y+35)+'" width="18" height="3" rx="1.5" fill="#e5e9ef"/>';
+  svg+='</g>';
+ });
+ svg+='<path d="M38 402 Q34 367 67 355 L107 350 Q137 354 148 376 L165 407 L151 451 Q111 475 65 451Z M494 407 L511 376 Q522 354 552 350 L592 355 Q625 367 621 402 L594 451 Q548 475 508 451Z" fill="#c98e70" stroke="#8b5947" stroke-width="3"/>';
+ const fp=[ [62,372,38,304],[91,365,83,287],[119,365,127,279],[145,379,170,285],[515,379,490,285],[541,365,559,279],[569,365,600,287],[598,372,646,304],[158,423,220,403],[502,423,440,403] ];
+ fp.forEach((p,i)=>{
+  const finger=i===8||i===9?8:i;
+  const active=target&&target.finger===finger;
+  const d='M'+p[0]+' '+p[1]+' Q'+((p[0]+p[2])/2-7)+' '+((p[1]+p[3])/2)+' '+p[2]+' '+p[3];
+  svg+='<path d="'+d+'" fill="none" stroke="#8b5947" stroke-width="25" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+(active?'#ffd0a8':'#e9b99b')+'" stroke-width="19" stroke-linecap="round"/>';
+  if(active)svg+='<circle class="finger-light" cx="'+p[2]+'" cy="'+p[3]+'" r="12"/>';
+ });
+ svg+='<text x="105" y="490" fill="#d6dce5" font-size="12">LEFT HAND</text><text x="555" y="490" fill="#d6dce5" font-size="12">RIGHT HAND</text>';
+ $('lessonSvg').setAttribute('viewBox','0 0 680 505');$('lessonSvg').innerHTML=svg;
+}
+function renderLessonProgress(){
+ const step=lessonCurrent(),chars=[...step.text];$('lessonHelp').textContent=step.help;$('lessonNav').innerHTML='';
+ lessonSteps.forEach((st,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+st.title;b.className=i===lessonIndex?'on':'';b.addEventListener('click',()=>openLesson(i));$('lessonNav').appendChild(b)});
+ $('lessonLine').innerHTML='';
+ if(step.text)chars.forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch===' '?'␣':ch;if(i<lessonPos)sp.className='done';if(i===lessonPos)sp.className=lessonWrong?'now bad':'now';$('lessonLine').appendChild(sp)});
+ else{const sp=document.createElement('span');sp.textContent=lessonFreeKey?'Last key: '+lessonFreeKey.toUpperCase():'Start typing to see the finger guide';$('lessonLine').appendChild(sp)}
+ const target=currentLessonTarget();$('lessonHint').textContent=target?'Press '+(target.ch===' '?'SPACE':target.ch.toUpperCase())+' with your '+fingerNames[target.finger]+'.':(step.text&&lessonPos>=chars.length?'Lesson complete! Continue to the next lesson.':'Press a key to begin.');
+ const attempted=lessonCorrect+lessonErrors;$('lessonAccuracy').textContent=(attempted?Math.round(lessonCorrect/attempted*100):100)+'%';
+ const mins=lessonStart?Math.max((lessonNow-lessonStart)/60000,1/60000):0;$('lessonWpm').textContent=(mins?Math.round((lessonCorrect/5)/mins):0)+' WPM';$('lessonErrors').textContent=lessonErrors;
+ $('lessonNext').textContent=lessonIndex===lessonSteps.length-1?'Restart Chapter ↻':'Next lesson →';drawLessonBoard(target);
+}
+function openLesson(i){lessonIndex=Math.max(0,Math.min(i,lessonSteps.length-1));lessonPos=0;lessonErrors=0;lessonCorrect=0;lessonWrong=false;lessonStart=0;lessonNow=0;lessonFreeKey='';renderLessonProgress()}
 function onLessonKey(e){
  if($('learnPage').classList.contains('page-hidden')||$('chapterOne').classList.contains('page-hidden'))return;
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.key.length!==1)return;
- const ch=e.key.toLowerCase();if(!lessonKeys.some(k=>k.ch===ch))return;e.preventDefault();lessonFreeKey=ch;
- if(lessonCurrent().text){const chars=[...lessonCurrent().text];if(lessonPos>=chars.length)return;if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now();if(ch===chars[lessonPos]){lessonPos++;lessonWrong=false}else{lessonErrors++;lessonWrong=true}}
- drawLesson();
+ const ch=e.key===' '?' ':e.key.toLowerCase();if(!keyboardKeyData.some(k=>k.ch===ch))return;e.preventDefault();lessonFreeKey=ch;
+ if(lessonCurrent().text){const chars=[...lessonCurrent().text];if(lessonPos>=chars.length)return;if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now();if(ch===chars[lessonPos]){lessonPos++;lessonCorrect++;lessonWrong=false}else{lessonErrors++;lessonWrong=true}}
+ else{if(!lessonStart)lessonStart=Date.now();lessonNow=Date.now()}
+ renderLessonProgress();
 }
-function showLearn(){ $('main').classList.add('page-hidden');$('learnPage').classList.remove('page-hidden');$('practiceNav').classList.remove('active');$('learnNav').classList.add('active');$('chapterList').classList.remove('page-hidden');$('chapterOne').classList.add('page-hidden')}
-function showPractice(){ $('learnPage').classList.add('page-hidden');$('main').classList.remove('page-hidden');$('learnNav').classList.remove('active');$('practiceNav').classList.add('active')}
+function showLearn(){$('main').classList.add('page-hidden');$('learnPage').classList.remove('page-hidden');$('practiceNav').classList.remove('active');$('learnNav').classList.add('active');$('chapterList').classList.remove('page-hidden');$('chapterOne').classList.add('page-hidden')}
+function showPractice(){$('learnPage').classList.add('page-hidden');$('main').classList.remove('page-hidden');$('learnNav').classList.remove('active');$('practiceNav').classList.add('active')}
 $('practiceNav').addEventListener('click',showPractice);$('learnNav').addEventListener('click',showLearn);
 $('openChapter1').addEventListener('click',()=>{$('chapterList').classList.add('page-hidden');$('chapterOne').classList.remove('page-hidden');openLesson(0)});
 $('lessonBack').addEventListener('click',()=>{$('chapterOne').classList.add('page-hidden');$('chapterList').classList.remove('page-hidden')});
 $('lessonRetry').addEventListener('click',()=>openLesson(lessonIndex));
-$('lessonNext').addEventListener('click',()=>openLesson(Math.min(lessonIndex+1,lessonSteps.length-1)));
+$('lessonNext').addEventListener('click',()=>openLesson(lessonIndex===lessonSteps.length-1?0:lessonIndex+1));
 document.addEventListener('keydown',onLessonKey);
 </script>
 </body></html>
