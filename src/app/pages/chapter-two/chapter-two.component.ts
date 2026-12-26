@@ -8,16 +8,16 @@ interface Attempt { key:string; correct:boolean; }
 @Component({selector:'ts-chapter-two',standalone:true,imports:[CommonModule,RouterLink,KeyboardGuideComponent],templateUrl:'./chapter-two.component.html',styleUrl:'./chapter-two.component.css'})
 export class ChapterTwoComponent implements OnDestroy {
  readonly lessons:Lesson[]=[
- {title:'जल्दी दोहराव',tip:'बहुत अच्छा! पहले घर वाली पंक्ति दोहराएँ। आराम से बैठें और खाली जगह के लिए अंगूठे का उपयोग करें। रोज़ थोड़ा अभ्यास करें।',text:'asdf jkl; asdf jkl; asdf jkl;'},
- {title:'G और H की पहुँच',tip:'हार मत मानिए। G के लिए बाएँ हाथ की तर्जनी और H के लिए दाएँ हाथ की तर्जनी आगे बढ़ाएँ। हर बार F और J पर लौटें।',text:'fgf hjh g h fg hg jh gj'},
- {title:'एकल और दोहरा उद्धरण, तिरछी रेखा',tip:'धैर्य रखें। एकल उद्धरण और तिरछी रेखा दाएँ हाथ की छोटी उँगली से दबाएँ। दोहरे उद्धरण के लिए बाएँ शिफ्ट को दबाकर रखें।',text:`'' "" // '' "" //`},
- {title:'ऊपरी पंक्ति: बायाँ हाथ',tip:'बहुत बढ़िया! Q, W, E, R और T तक पहुँचें। हर अक्षर के बाद उँगली को A, S, D या F पर लौटाएँ।',text:'q w e r t qwert trewq'},
- {title:'ऊपरी पंक्ति: दायाँ हाथ',tip:'अच्छा कर रहे हैं! Y और U तर्जनी से, I मध्यमा से, O अनामिका से और P तथा [ ] छोटी उँगली से दबाएँ। फिर घर वाली जगह लौटें।',text:'y u i o p [ ] yuiop [] poiuy'},
- {title:'ऊपरी पंक्ति के शब्द',tip:'अब अक्षरों को शब्दों में जोड़ें। जल्दी न करें। पहले सही उँगली और सही अक्षर पर ध्यान दें, फिर गति बढ़ेगी।',text:'we you type quit root pretty require quiet tower power'},
- {title:'मिले-जुले वाक्य',tip:'आप अच्छा सीख रहे हैं। घर और ऊपर वाली पंक्ति को मिलाकर लिखें। गलती हो तो रुकें और फिर कोशिश करें।',text:'we are ready to type you are ready to type we write you type'},
- {title:'खुला अभ्यास',tip:'अब खुद अभ्यास करें। कोई भी अक्षर दबाएँ और देखें कि कौन-सी उँगली काम करती है। रोज़ अभ्यास करें और कभी हार न मानें।',text:''}
+ {title:'Quick Revision',tip:'Great work! Revise the home row first. Sit comfortably and use your thumbs for the space bar. Practise a little every day.',text:'asdf jkl; asdf jkl; asdf jkl;'},
+ {title:'G and H Reach',tip:'Keep going! Reach for G with your left index finger and H with your right index finger. Return to F and J each time.',text:'fgf hjh g h fg hg jh gj'},
+ {title:'Apostrophe, Double Quote and Slash',tip:'Be patient. Press apostrophe and slash with your right little finger. Hold the left Shift key for a double quote.',text:`'' "" // '' "" //`},
+ {title:'Upper Row: Left Hand',tip:'Well done! Reach for Q, W, E, R and T. Return your finger to A, S, D or F after every key.',text:'q w e r t qwert trewq'},
+ {title:'Upper Row: Right Hand',tip:'You are doing well! Press Y and U with your index finger, I with your middle finger, O with your ring finger, and P and [ ] with your little finger. Return to home position.',text:'y u i o p [ ] yuiop [] poiuy'},
+ {title:'Upper-Row Words',tip:'Now combine letters into words. Do not rush. Focus on the correct finger and key first; speed will follow.',text:'we you type quit root pretty require quiet tower power'},
+ {title:'Mixed Sentences',tip:'You are making good progress. Combine home-row and upper-row letters. If you make a mistake, pause and try again.',text:'we are ready to type you are ready to type we write you type'},
+ {title:'Free Practice',tip:'Now practise independently. Press any key and see which finger is used. Practise daily and never give up.',text:''}
  ];
- readonly fingerNames=['बाएँ हाथ की छोटी उँगली','बाएँ हाथ की अनामिका','बाएँ हाथ की मध्यमा','बाएँ हाथ की तर्जनी','दाएँ हाथ की तर्जनी','दाएँ हाथ की मध्यमा','दाएँ हाथ की अनामिका','दाएँ हाथ की छोटी उँगली','अंगूठा'];
+ readonly fingerNames=['Left little finger','Left ring finger','Left middle finger','Left index finger','Right index finger','Right middle finger','Right ring finger','Right little finger','Thumb'];
  lessonIndex=0; position=0; errors=0; correct=0; wrong=false; startedAt=0; now=0; lastKey=''; reachingKey:string|null=null; history:Attempt[]=[];
  private clock?:ReturnType<typeof setInterval>; private reachTimer?:ReturnType<typeof setTimeout>;
  constructor(public lessonService:LessonService){}
@@ -30,7 +30,7 @@ export class ChapterTwoComponent implements OnDestroy {
  get elapsedSeconds(){return this.startedAt?Math.max(0,Math.floor((this.now-this.startedAt)/1000)):0;}
  get progressPercent(){return this.lesson.text?Math.round(this.position/this.characters.length*100):0;}
  get canAdvance(){return this.complete&&this.accuracy>=90;}
- get nextMessage(){return !this.complete?'पहले इस अभ्यास को पूरा करें।':this.canAdvance?'शानदार! आपकी शुद्धता 90% या उससे अधिक है। अब अगला पाठ खोल सकते हैं।':'अगले पाठ के लिए 90% शुद्धता ज़रूरी है। फिर से कोशिश करें।';}
+ get nextMessage(){return !this.complete?'Complete this exercise first.':this.canAdvance?'Excellent! Your accuracy is at least 90%. You can now open the next lesson.':'You need at least 90% accuracy to unlock the next lesson. Try again.';}
  openLesson(i:number){if(i<0||i>=this.lessons.length||(i>this.lessonIndex&&!this.canAdvance))return;this.lessonIndex=i;this.reset();}
  next(){if(this.canAdvance&&this.lessonIndex<this.lessons.length-1)this.openLesson(this.lessonIndex+1);}
  reset(){this.stopClock();this.clearReach();this.position=0;this.errors=0;this.correct=0;this.wrong=false;this.startedAt=0;this.now=0;this.lastKey='';this.history=[];}
